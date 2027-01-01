@@ -1,0 +1,31 @@
+.flTop{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,#d6f3ed,#eaf5cd);border-radius:18px;padding:14px 18px;color:#124f4b}
+.flArt{width:104px;flex-shrink:0}
+.flTop>div{min-width:0;overflow-wrap:anywhere}
+.flTop strong,.flTop span,.flTop small{display:block}
+.flTop strong{font-size:22px;line-height:1.5}
+.flTop span{font-size:16px;font-weight:700}
+.flTop small,.flTop .localStatus{font-size:13px;line-height:1.55;background:none;padding:0;margin:4px 0 0;color:#315f5b}
+.flStamp{font-size:14px;color:#395e60;line-height:1.5;margin:12px 0 0;text-align:center}
+.flControls{margin:10px 0 16px}
+.flTransfer{background:#ecf3ff;border:1px solid #dae7fa;padding:14px 16px;border-radius:18px;margin:0 0 12px}
+#inside .flTransfer h3{margin:0}
+#inside .flTransfer p,.rvHome h3+p{margin:6px 0;line-height:1.55;font-size:14px}
+.flTransfer .flControls{margin-bottom:5px}
+.flBlue{box-shadow:0 3px #cadbec;color:#19547c;background:#fff}
+.flWorlds{padding:0;max-height:204px;overflow:auto;border:1px solid #dae8df;border-radius:16px;list-style:none}
+.flWorlds li{display:flex;gap:10px;align-items:center;overflow-wrap:anywhere;padding:11px 12px;background:white}
+.flWorlds li+li{border-top:1px solid #dae8df}
+.flWorlds .icon{width:26px;flex-shrink:0;color:#248676}
+.flWorlds small{display:block;color:#416261;margin-top:4px}
+.flWorlds em{font-style:normal;font-size:12px;display:inline-block;border-radius:9px;background:#fff1b8;color:#854800;margin-left:8px;padding:3px 6px}
+@media(max-width:480px){
+ .flTop{padding:13px 10px;gap:10px}
+ .flArt{width:78px}
+ .flTop strong{font-size:18px}
+ .flTop span{font-size:14px}
+ .flTop small,.flStamp{font-size:12px}
+ .flTransfer{padding:12px}
+ .flControls{gap:8px}
+ .flControls button{font-size:14px;min-width:0}
+}
+@media(max-width:360px){.flArt{width:58px}.flControls button{font-size:13px}}

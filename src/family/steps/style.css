@@ -1,0 +1,174 @@
+.spHome,.spIntro,.spHead,.spTrack,.spTrack span,.spButtons,.spTools,.spPrompt,.spPhonics,.spTalk,.spCorrect,.spClue,.spKit,.spStage{display:flex;align-items:center}
+.spHome,.spHead{justify-content:space-between;gap:16px}
+.spHome{position:relative;isolation:isolate;margin:20px 0 7px;background:linear-gradient(100deg,#ffedce 0%,#fff8e6 39%,#fffaed 80%);border:1px solid #ebd4ab;border-radius:23px;padding:13px 20px;box-shadow:0 3px #f0e6d0}
+.spIntro{gap:12px;min-width:0}.spMascot{width:66px;flex-shrink:0;transform:rotate(-6deg)}
+.spIntro small,.spHead small,.spKit small{font-size:14px;color:#99521d;font-weight:800}
+.spIntro h2{font-size:clamp(18px,1.8vw,23px);margin-top:3px;color:#583a23}
+.spButtons,.spTools,.spTalk,.spPhonics{gap:10px;flex-wrap:wrap}
+.spTools,.spTalk,.spPhonics{margin-top:18px}
+.spButtons button,.spTools button,.spTalk button,.spSoft,.spReview,.spGo,.spMapLink{min-height:45px;font-weight:800;padding:10px 16px;border-radius:15px}
+.spGo{background:#dc6021;box-shadow:0 4px #ad4318;color:#fff}
+.spGo .icon,.spReview .icon{width:18px}
+.spReview,.spMapLink{background:white;color:#8c501f;box-shadow:0 2px #f1dfc3;border:1px solid #efdbb9}
+.spTrack{gap:23px;justify-content:center}
+.spTrack span{font-size:15px;position:relative;color:#806e58;gap:7px;white-space:nowrap}
+.spTrack i{display:grid;place-items:center;border-radius:50%;background:#efe6d7;color:#846c51;font:800 15px/1 Arial;width:27px;height:27px}
+.spTrack span+span:before{content:"";width:13px;position:absolute;left:-18px;top:49%;border-top:2px dashed #dcc5a4}
+.spTrack .done{color:#08705b}.spTrack .done i{background:#0c8c73;color:#fff}
+.spTrack .here{color:#9c440c}.spTrack .here i{background:#ffb445;color:#673319;box-shadow:0 2px #e79627}
+.spTrack i svg{width:17px}
+.spHead{max-width:1060px;margin:4px auto 18px}
+.spHead h1{font-size:clamp(28px,3.5vw,40px);letter-spacing:.5px}
+.spLesson,.spMap>div,.spMap>aside{background:#fff;border:1px solid #dce5da;border-radius:28px;box-shadow:0 4px 0 #e2eae0}
+.spLesson{max-width:1060px;margin:auto;overflow:hidden}
+.spLesson .spTrack{background:#fff8e9;padding:18px 14px;border-bottom:1px solid #f2e6cd;gap:58px}
+.spLesson .spTrack span+span:before{width:34px;left:-46px}
+.spLesson .spTrack span{font-size:17px}
+.spLesson h2{font-size:clamp(21px,2.2vw,28px);line-height:1.45;color:#153f45;margin:6px 0}
+.spEar{padding:28px 5% 22px}
+.spPrompt{justify-content:center;gap:32px;margin-bottom:28px}
+.spPrompt>span{width:128px;transform:rotate(-5deg)}
+.spStage{gap:10px;color:#93501c;font-size:16px}
+.spStage>span{padding:5px 12px;background:#ffebcb;border-radius:15px;font-size:14px}
+.spListen,.spSoft{background:#daf4ed;box-shadow:0 3px #b3e6d8;color:#046f5d}
+.spListen{background:#0a886f;color:white;box-shadow:0 3px #065c51}
+.spSpeed,.spHint{color:#63519b;background:#f1edff;box-shadow:0 3px #e0d8f6}
+.spHint{background:#fff4d7;color:#8d5518;box-shadow:0 3px #f5e1b7}
+.spSpeed[aria-pressed=true]{color:#fff;background:#7354b9}
+.spPlaying .spListen{background:#045946;box-shadow:0 0 0 4px #b8ede0}
+.spPads{display:grid;grid-template-columns:repeat(var(--len),minmax(0,1fr));gap:16px}
+.spPics{max-width:calc(var(--len) * 198px);margin:0 auto}
+.spChoice{display:grid;min-width:0;background:#f2f8fc;border:2px solid #d5e7f3;border-radius:21px;box-shadow:0 4px #ccdfed;padding:14px;color:#13465a;min-height:64px}
+.spPics .spChoice{min-height:154px;background:#e8f5ff}
+.spPics .spChoice:nth-child(2){background:#f4edff;border-color:#e7dbf9;box-shadow:0 4px #ddd0f3}
+.spPics .spChoice:nth-child(3){background:#ffefdf;border-color:#f4debc;box-shadow:0 4px #f2dcb8}
+.spPics .spChoice:nth-child(4){background:#e1f9ec;border-color:#c7eeda;box-shadow:0 4px #bfe5d4}
+.spPics .spChoice>svg{width:min(110px,100%);height:auto;filter:drop-shadow(0 5px 0 #273d5010)}
+.spPics .spChoice:disabled:not(.spRetry){opacity:.8}
+.spChoice.spRetry{opacity:.4;box-shadow:none;transform:translateY(3px)}
+.spClue{justify-content:center;gap:9px;border-radius:17px;margin:15px auto 0;color:#895022;background:#fff6df;padding:9px 16px;width:fit-content;max-width:100%}
+.spNote{margin:19px auto 0;min-height:22px;color:#4f6a6b;font-size:15px;line-height:1.55}
+.spEar .spNote{text-align:center}
+.spSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4%;padding:34px 4% 38px;min-height:370px}
+.spArt{position:relative;isolation:isolate;margin:0 0 15px}
+.spArt>svg,.spKitPic>svg{width:100%;border-radius:20px;box-shadow:0 4px #16463412}
+.spSticker{background:white;position:absolute;bottom:-16px;right:12px;padding:6px;box-shadow:0 4px 12px #39555325;border-radius:19px;transform:rotate(5deg)}
+.spLesson [lang=en],.spReview [lang=en],.spMap [lang=en],.spInsight [lang=en]{font-family:SproutABC,"Trebuchet MS",sans-serif;font-weight:700}
+.spSentence{font-size:clamp(26px,2.7vw,36px);color:#184750;line-height:1.55;overflow-wrap:anywhere}
+.spBlank.missingWord{display:inline-block;vertical-align:baseline;min-width:76px;text-align:center;padding:0 6px;border-radius:10px;color:#945101;background:#fff1b8;border:2px dashed #d79a31;line-height:1.28}
+.spWords{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+.spWords .spChoice{padding:9px 4px;font-size:clamp(19px,2vw,23px);min-height:52px;border-radius:15px;overflow-wrap:anywhere}
+.spLine{padding:0;gap:9px;text-align:left;color:#07836d;max-width:100%}
+.spLine .icon{width:26px;height:26px}
+.spZh{color:#41646b;font-size:16px;margin:6px 0 15px}
+.spCorrect{gap:7px;color:#06785d;font-size:19px;margin-bottom:9px}
+.spCorrect .icon{background:#d3f5e2;padding:4px;width:27px;height:27px;border-radius:50%}
+.spPhonics{gap:7px}
+.spPhon,.spWhole{min-width:43px;font-size:22px;color:#573e9b;background:#eeeaff;box-shadow:0 3px #d4c7f3;padding:6px 11px;border-radius:12px}
+.spPhon small{font-size:12px}
+.spWhole{color:#135f8e;background:#e2f2ff;box-shadow:0 3px #c2e0f5}
+.spPhon.active{background:#ffdf7c;color:#5a3922;box-shadow:0 3px #f1bc61}
+.spRecord,.spFamily,.spMap details,.spInsight details{margin-top:19px}
+.spRecord summary,.spFamily summary,.spInsight summary,.spMap summary{cursor:pointer;font-weight:800;font-size:15px;color:#41647b}
+.spRecord .tRecorder{margin:9px 0}
+.spRecord audio{max-width:100%}
+.spNext{margin-top:18px;color:#356d63}
+.spFamily{margin:0 4% 26px;padding:15px 20px;background:#fff8e4;border-radius:16px;line-height:1.7}
+.spFamily summary,.spFamily b{color:#805120}
+.spFamily p{margin-top:9px}
+.spMap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;max-width:1060px;margin:auto;align-items:start}
+.spMap>div,.spMap>aside{padding:24px}
+.spKit{gap:18px}.spKitPic{width:36%}.spKit p{font-size:22px;color:#0a7b66}
+.spKit h2{margin:3px 0}
+.spList,.spTabs,.spLevels{display:grid;gap:10px;margin:15px 0 22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.spPick,.spTab{gap:9px;text-align:left;justify-content:start;background:#f1f7f4;border-radius:15px;color:#21594f;min-width:0;padding:12px 10px}
+.spPick small,.spTab small{display:block;font-size:12px;color:#53766d}
+.spPick .icon,.spTab small{margin-left:auto}
+.spPick b{font-size:20px;overflow-wrap:anywhere}
+.spMap aside .spList{grid-template-columns:1fr}
+.spTab{background:white;border:1px solid #d4e6df}
+.spTab[aria-pressed=true]{background:#d5f5eb;border-color:#1c9c83;color:#006859}
+.spLevels{margin-bottom:12px}
+.spLevels>div{background:#eef7f2;color:#427069;border-radius:15px;padding:10px 13px;font-size:14px}
+.spLevels strong{color:#136353;font-size:20px}
+.spLevels span,.spLevels i{display:block;height:7px;background:#d2e7da;border-radius:8px}
+.spLevels span{margin:5px 0}.spLevels i{background:#14a789}
+.spInsight p{font-size:15px;line-height:1.8;color:#425f62;margin:8px 0 14px}
+.spInsight h3{margin:18px 0 6px}
+.spMap aside .spReview{margin-top:19px}
+@media(max-width:1100px){
+ .spHome .spTrack{gap:14px}.spHome .spTrack span+span:before{width:8px;left:-11px}
+ .spHome{padding:12px;gap:8px}.spHome .spTrack span{font-size:14px;gap:4px}
+ .spHome .spButtons button{font-size:14px;padding:10px;gap:4px}
+ .spIntro{gap:7px}.spMascot{width:55px}
+ .spSplit{padding-inline:3%;gap:3%}
+ .spTools,.spTalk{gap:7px}.spTools button,.spTalk button{padding:10px 11px;font-size:15px}
+}
+@media(max-width:930px){
+ .spHome{flex-wrap:wrap;padding:12px 18px}.spHome .spTrack{order:3;width:100%;justify-content:start;margin:4px 0 0 4px;gap:23px}
+ .spHome .spTrack span+span:before{width:13px;left:-18px}
+ .spMap{grid-template-columns:minmax(0,1fr)}.spMap>aside{grid-row:1}
+ .spSplit{display:block;max-width:580px;margin:auto;padding:22px 20px}
+ .spArt{margin:0 auto 26px;max-width:430px}.spSticker>svg{width:45px;height:45px}
+ .spHead{max-width:580px}
+ .spPrompt{gap:14px}.spPrompt>span{width:90px}
+ .spPics .spChoice{min-height:116px}
+ .spPics .spChoice>svg{max-width:86px}
+}
+@media(max-width:620px){
+ .spHome{padding:13px 15px;gap:10px}.spHome .spButtons,.spHome .spTrack{width:100%;margin:0;justify-content:space-between}
+ .spHome .spButtons{order:4}.spHome .spButtons button{flex:1}
+ .spTrack i{width:22px;height:22px;font-size:13px}
+ .spLesson .spTrack{gap:18px;padding:15px 7px}.spLesson .spTrack span{font-size:14px;gap:5px}
+ .spLesson .spTrack span+span:before{width:10px;left:-14px}
+ .spLesson{border-radius:22px}.spHome .spTrack{gap:6px}
+ .spHome .spTrack span+span:before{display:none}
+ .spHead{gap:8px;margin-top:0}.spHead h1{font-size:24px}
+ .spHead small{font-size:12px}.spHead .spButtons{gap:6px;justify-content:end}
+ .spHead .spButtons button{font-size:13px;padding:8px;min-height:40px}
+ .spPrompt{gap:8px}.spPrompt>span{display:none}
+ .spEar{padding:20px 14px}.spNote{font-size:14px;margin-top:15px}
+ .spEar .spTools,.spPrompt{justify-content:start}
+ .spPads{gap:10px}.spPics .spChoice{padding:8px;min-height:105px}
+ .spPics[style*="--len:4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .spPics .spChoice>svg{max-width:78px}
+ .spWords .spChoice{font-size:19px}.spWords .spChoice:has(span:only-child){font-size:clamp(16px,4.8vw,21px)}
+ .spSplit{padding:17px 14px}.spSticker{right:10px;bottom:-12px;padding:3px}
+ .spSticker>svg{height:38px;width:38px}.spArt{margin-bottom:20px}
+ .spKit{gap:12px}.spMap>aside,.spMap>div{padding:15px}.spKit h2{font-size:18px}
+ .spList,.spTabs{grid-template-columns:1fr}.spTab{padding:8px 12px}.spTabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .spTab{gap:6px;font-size:13px;padding:9px 6px}.spTab svg{width:24px;height:24px}
+ .spPick{padding:8px 11px}.spKit p{font-size:19px}
+ .spMap .spLevels>div{padding:9px}.spMap .spLevels{gap:6px}
+}
+@media(max-width:380px){
+ .spLesson .spTrack,.spHome .spTrack{gap:8px}.spLesson .spTrack span,.spHome .spTrack span{font-size:12px;gap:4px}
+ .spTrack span+span:before{display:none}.spTabs{grid-template-columns:1fr}
+ .spTools button,.spTalk button{padding:9px;font-size:14px;gap:4px}.spHead .spButtons .icon{display:none}
+}
+.spParent{font-size:14px;color:#4b6871;margin-top:8px}
+.spEar .spParent{text-align:center}
+.spParent b{font-size:23px;color:#275450}
+.spParent>button:not(.spSoft){text-decoration:underline;text-underline-offset:4px;padding:7px 0}
+.spParent button.spSoft{margin-top:6px;font-size:15px}
+.spWeak{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.spHome .spButtons{justify-content:end}
+@media(max-width:1190px){
+ .spHome:has(.spReview){display:grid;grid-template-columns:1fr auto}
+ .spHome:has(.spReview) .spButtons{grid-column:2;grid-row:1/3;max-width:280px}
+ .spHome:has(.spReview) .spTrack{justify-content:start}
+}
+@media(max-width:660px){
+ .spHome:has(.spReview){display:flex}
+ .spHome:has(.spReview) .spButtons{max-width:100%}
+ .spHome:has(.spReview) .spReview{order:3;flex-basis:100%}
+ .spHome:has(.spReview) .spTrack{justify-content:space-between}
+ .spHome .spButtons button{white-space:nowrap}
+ .spHead{align-items:start}
+ .spHead>div:first-child{min-width:0}
+ .spHead .spButtons{max-width:53%}
+}
+@media(max-width:380px){
+ .spHead{display:block}
+ .spHead .spButtons{justify-content:start;max-width:none;margin-top:8px}
+}

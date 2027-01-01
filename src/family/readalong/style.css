@@ -1,0 +1,50 @@
+.storyFlow,.flowStart,.flowActions,.flowState,.myTurn{display:flex;align-items:center;gap:10px}
+.storyFlow{margin:0 0 16px;justify-content:space-between;gap:12px}
+.storyFlow button,.myTurn button{border-radius:15px;font-size:16px;font-weight:750;padding:9px 18px;min-height:44px;white-space:nowrap}
+.storyFlow .startBook,.myTurn .ready,.storyFlow .toggleFlow{background:#087967;box-shadow:0 3px #065a51;color:white}
+.storyFlow .startFollow,.myTurn .again{background:#eee8ff;color:#56388f;box-shadow:0 3px #d5caee}
+.flowInfo,.flowState{font-weight:650;font-size:15px;color:#426866}
+.flowInfo{padding-right:8px}
+.flowState{font-size:18px;color:#036955;padding-left:6px}
+.flowState small{font-size:14px;color:#45625f;padding:5px 12px;background:#e3ede5;border-radius:16px}
+.endFlow,.endTurn{background:white;color:#814629;box-shadow:0 2px #e2d6bb;border:1px solid #e5ddce}
+.storyFlow.isRunning{border-radius:20px;background:#e4f4eb;padding:7px 10px 10px;margin-bottom:10px}
+.voiceEdition .hearText.sounding,.voiceEdition .hearText.sounding:hover{background:transparent;box-shadow:none}
+.voiceEdition .hearText.sounding .targetWord{background:none}
+.yourWords,.echoLine .targetWord .yourWords{color:#583590;text-decoration:underline;text-decoration-color:#c9adeb;text-underline-offset:.15em}
+.voiceEdition .echoLine .targetWord{background:none}
+.myTurn{gap:6px}
+.myTurn button{flex:1;padding:9px 4px;gap:5px;min-height:48px;font-size:15px;border-radius:12px}
+.myTurn .icon{width:18px;height:18px}
+.myTurn .endTurn{flex:0 0 auto;padding:9px 8px}
+.myTurn[hidden],.listenActions[hidden]{display:none}
+.listenDeck[data-phase=paused] .listenTrack i{background:#8070ae}
+.voiceEdition .storyTop{margin-bottom:13px}
+.voiceEdition .tLine,.voiceEdition .endMystery{word-break:normal}
+.voiceEdition .tLine .spokenWord,.voiceEdition .storyTitle .spokenWord{white-space:nowrap}
+.voiceEdition .tPaper .tLine{line-height:1.49}
+@container(max-width:295px){
+ .myTurn button{font-size:14px;gap:3px}
+ .myTurn .icon{width:15px;height:15px}
+ .myTurn .endTurn .icon{display:none}
+}
+@media(max-width:760px){
+ .flowInfo{display:none}
+ .flowStart{width:100%}
+ .flowStart button{flex:1}
+ .storyFlow button{padding:7px 10px;font-size:15px}
+ .storyFlow{margin-bottom:13px;gap:5px}
+ .flowState{font-size:15px;gap:5px;flex-wrap:wrap}
+ .flowState small{font-size:13px;padding:3px 7px}
+ .flowState .icon{display:none}
+ .storyFlow.isRunning{padding:4px 5px 7px}
+ .flowActions{gap:6px}
+ .flowActions .icon{width:16px}
+ .voiceEdition .storyTop{margin-bottom:10px}
+}
+@media(max-width:370px){
+ .storyFlow button{font-size:14px;gap:4px;padding:6px 9px}
+ .flowState small{font-size:12px;padding:3px}
+ .flowActions .endFlow .icon{display:none}
+ .myTurn .endTurn{padding:7px 4px}
+}

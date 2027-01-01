@@ -1,0 +1,125 @@
+.alpha,.blockLetters i{font:700 1em/1.38 SproutABC,Arial,sans-serif;font-style:normal;letter-spacing:0}
+.learnTracks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:19px}
+.trackLink{border:1px solid #c6e2da;background:#e2f5e9;border-radius:21px;min-height:98px;position:relative;overflow:hidden;text-align:left;box-shadow:0 4px #d2e9dc;gap:20px;padding:12px 22px;color:#205648}
+.trackLink.sound{background:#eeeafd;color:#473b77;border-color:#dbd4f8;box-shadow:0 4px #dedaf4}
+.trackLink:before,.abcHero:before{content:'';position:absolute;width:153px;height:153px;left:-8px;top:-25px;border-radius:50%;background:#fff5;pointer-events:none}
+.blockLetters{display:flex;align-items:center;isolation:isolate;gap:2px;padding-left:2px}
+.blockLetters i{display:grid;place-items:center;border-radius:9px;width:34px;height:38px;background:#25a47d;box-shadow:0 4px #108369,inset 0 2px #fff6;transform:rotate(-9deg);color:white;font-size:23px}
+.blockLetters i:nth-child(2){transform:translateY(-7px) rotate(3deg);background:#ffb032;box-shadow:0 4px #d5811d,inset 0 2px #fff6}
+.blockLetters i:last-child{transform:rotate(10deg);background:#368fd7;box-shadow:0 4px #2775ba,inset 0 2px #fff6}
+.smallTiles i:first-child{background:#9372e7;box-shadow:0 4px #694bb8,inset 0 2px #fff6}
+.smallTiles i:nth-child(2){background:#f47b6d;box-shadow:0 4px #d4504b,inset 0 2px #fff6}
+.smallTiles i:last-child{background:#437cc8;box-shadow:0 4px #365eaa,inset 0 2px #fff6}
+.trackInfo{display:grid;flex:1;gap:4px;position:relative}
+.trackInfo b{font-size:22px;letter-spacing:.5px}.trackInfo small{font-size:14px;opacity:.85}
+.trackLink .trackTally{font-size:15px;white-space:nowrap;border-radius:20px;background:#fffd;padding:6px 13px;font-weight:850}
+.trackLink .icon{width:22px;flex-shrink:0}
+#abcPage{max-width:1030px;margin:0 auto 30px}
+.trackTabs,.trackTabs>div,.abcHero,.abcButtons,.abcHead,.abcTotals,.abcHeroAction,.abcChoices,.quizSound,.abcReply,.abcMedals,.joinGaps,.joinParts,.soundBlocks,.hearBtns,#abcFeedback,.capitalCue,.letterPanel,.exampleFace,.letterFace,.combine{display:flex;align-items:center;justify-content:center;gap:12px}
+.trackTabs,.abcHead,.abcHero{justify-content:space-between}
+.trackTabs>div{padding:5px;background:#e6ede7;border-radius:18px;gap:4px}
+.trackTabs button{color:#476663;padding:10px 17px}
+.trackTabs .here{color:#076c5a;background:#fff;box-shadow:0 3px 5px #244d3520;border-radius:14px}
+.trackTabs .abcBack,.trackTabs .abcHelp{background:white;border:1px solid #d6e6dc}
+.abcHero{background:linear-gradient(112deg,#dcf5e9,#bfecdc);border-radius:26px;padding:23px 34px;position:relative;isolation:isolate;overflow:hidden;margin-top:20px;color:#13584f}
+.abcHero.sound{background:linear-gradient(110deg,#eeebff,#dcd6ff);color:#42387a}
+.abcHero.blend{background:linear-gradient(110deg,#ffefca,#ffe6ae);color:#784317}
+.abcHero:before{left:auto;right:-18px;top:-48px;width:240px;height:240px;z-index:-1;box-shadow:-220px 90px #fff3,-355px -140px #fff2}
+.abcHero h2{font-size:clamp(26px,3vw,34px);letter-spacing:.4px;margin:3px 0 7px}
+.abcHero small{font-size:15px}.abcTotals{justify-content:flex-start;font-size:15px;gap:5px}
+.abcTotals b{font-weight:900}.abcHeroAction{flex-direction:column;gap:10px;min-width:220px}
+.abcHeroAction button{min-width:153px}.abcHeroAction span{font-size:15px;letter-spacing:.35px}
+.abcBar{background:#fff9;width:100%;height:8px;border-radius:20px;margin-top:12px;overflow:hidden}.abcBar i{display:block;height:100%;border-radius:20px;background:#0ba78f}
+.abcPanel{background:white;border-radius:24px;border:1px solid #dbe6dc;padding:20px 23px 25px;box-shadow:0 4px #e4eade;margin:20px 0}
+.abcHead{margin-bottom:15px}.abcHead h3{font-size:21px}.abcHead button{background:#e0f4ee;color:#126e60;font-size:14px;padding:9px 14px}.abcHead small,.lessonRows small{font-size:14px;color:#5d7774}
+.letterGrid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
+.letterCell{position:relative;border-radius:15px;background:#edf5fe;color:#27517d;border:1px solid #d8e9f6;box-shadow:0 3px #cee0ef;font-size:32px;min-height:69px;padding:8px;gap:4px}
+.letterCell .wi{width:32px;height:32px}
+.letterCell.vowel{color:#a14b12;background:#fff1d4;border-color:#fbdfb0;box-shadow:0 3px #f4d3a6}
+.letterCell.learned{color:#146958;background:#dff8eb;border-color:#b7e8d6;box-shadow:0 3px #bce4d2}
+.letterCell i{position:absolute;top:2px;right:6px;font:900 14px system-ui}
+.letterCell.sounding,.soundPiece.sounding{outline:3px solid #f3ac20;outline-offset:0;background:#fff0ad;transform:translateY(-3px);color:#69420c}
+.lessonRows{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.lessonRows button{display:flex;gap:14px;background:#f6f8f5;padding:13px 14px;min-width:0;text-align:left;border:1px solid transparent}
+.lessonRows button.suggested{background:#effbf7;border-color:#59bba6}
+.lessonRows button i{font:800 15px system-ui;display:grid;place-items:center;border-radius:13px;width:38px;height:38px;background:#e0ebe6;color:#486960}
+.lessonRows button.suggested i,.lessonRows button.finished i{background:#168672;color:white}
+.lessonRows button>span{flex:1;display:grid;gap:2px}.lessonRows button b{font-size:17px}.lessonRows button>.icon{width:20px}
+.abcFoot{text-align:center;color:#567673;font-size:14px;margin:17px auto}
+#abcPage .wSection{max-width:870px;padding:26px 30px 32px;margin:auto}
+.letterPanel{align-items:stretch;gap:18px}
+.letterFace,.exampleFace,.combine{flex-direction:column;padding:22px 8px;border-radius:24px;flex:1;gap:10px}
+.letterFace{background:linear-gradient(#d8f6ea,#e8f7ef);color:#086e61}
+.bigGlyph{font-size:clamp(120px,13vw,170px);line-height:1.27;letter-spacing:-3px;margin:-10px 0 5px}.bigGlyph .alpha{line-height:1.25}
+.exampleFace{background:#fff5e0;color:#4b3728}
+.cardArt>.wi{height:130px;width:145px}
+.exampleWord{font-size:42px}.exampleWord em{font:inherit;color:#be4330;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+.exampleFace>span{font-size:18px;color:#765433}
+.hearBtns{flex-wrap:wrap}
+.hearBtns button,.traceButton,.exampleFace .hear{border:1px solid #d2e6db;background:white;font-size:15px;color:#14584e;padding:11px 16px}
+.hearBtns .selected{background:#09846f;color:#fff;border-color:#09846f;box-shadow:0 3px #036556}
+.traceButton{border:0;background:transparent}
+.mouthTip{text-align:center;margin:22px 0 10px;font-size:16px;color:#3d605e;line-height:1.75}.mouthTip b{color:#076b5b}
+.abcButtons{margin-top:21px;flex-wrap:wrap}
+#letterPaper{display:block;width:100%;height:auto;background:#fff;border:1px solid #cdded6;border-radius:18px;touch-action:none;cursor:crosshair}
+.combine{padding:0}.combine .mouthTip{margin-top:10px}.combine .cardArt>.wi{height:106px}
+.soundBlocks,.joinGaps,.joinParts{margin:14px 0 19px}
+.soundPiece,.joinParts button,.joinGaps i,.abcMedals b{flex-direction:column;gap:0;background:#e3f4fc;border:1px solid #cbe6f6;color:#215582;box-shadow:0 4px #c5e1f0;min-width:92px;border-radius:18px;padding:11px 16px;font-size:42px}
+.soundPiece.coral{background:#fff1dd;color:#a94c18;box-shadow:0 4px #f0d7b4;border-color:#fae0b9}
+.soundPiece.silent{background:#ebefed;color:#6c7d78;box-shadow:0 4px #d9e6e2;border-color:#dbe6e2}
+.soundPiece small{font-size:15px}
+.abcQuiz,.abcDone{text-align:center}
+.abcQuiz h2,.abcDone h2{font-size:clamp(21px,2.5vw,28px)}
+.quizSound{margin:16px auto 23px;min-height:122px}.quizSound .speakBig{width:145px;height:125px;gap:2px;font-size:15px}
+.capitalCue{background:#e7f3ff;color:#255781;border-radius:25px;width:148px;height:130px;font-size:90px}
+.cluePicture>.wi{width:115px;height:110px}
+.abcChoices{max-width:630px;margin:auto;gap:18px}
+.quizPick{min-width:0;color:#243f42;background:#fbfdfb;box-shadow:0 4px #dae9e2;border:2px solid #d5e6de;border-radius:21px;font-size:56px;min-height:130px;flex:1;padding:8px}
+.quizPick:disabled{opacity:.7}.quizPick.yes,.joinGaps i.filled{background:#d8f8e6;color:#12684f;border-color:#44b98f;opacity:1}
+.quizPick.retry{background:#fff0dc;color:#993824;border-color:#e9a260;opacity:1}
+.quizPick.imagePick{flex-direction:column;font-size:20px;gap:2px}.imagePick>.wi{width:82px;height:78px}
+.joinGaps i{display:grid;place-items:center;background:#eff3ee;box-shadow:none;border:2px dashed #c0d7cc;color:#93a89e}
+.joinParts button{min-height:82px;flex:0 1 auto}.joinParts .used:disabled{opacity:.22}
+#abcFeedback{margin:17px auto 0;min-height:82px;gap:28px}
+.abcReply{font-size:24px;text-align:left}.abcReply small{font-size:14px;display:block;color:#53756a;font-weight:600}
+.abcReply .ws{font-size:18px;color:#a06a00}
+.abcDone>.wi{width:100px;height:100px}.abcDone p{margin:8px 0}.abcMedals{margin:23px auto}.abcMedals b{font-size:30px}
+@media(max-width:980px){
+ .trackLink{padding:13px;gap:10px}.trackLink:before{width:118px}.blockLetters i{width:27px;height:32px;font-size:19px}.trackInfo b{font-size:19px}.trackInfo small{font-size:12px}.trackLink .icon{display:none}.trackLink .trackTally{font-size:13px;padding:5px 9px}
+ .letterGrid{grid-template-columns:repeat(7,minmax(0,1fr))}.letterCell{font-size:27px}
+ .lessonRows button{gap:9px;padding:10px}.lessonRows button i{width:30px;height:34px}
+ .trackTabs button{padding:9px 11px}.abcHero{padding:20px}
+ .abcHeroAction{min-width:180px}.bigGlyph{font-size:110px}
+ .exampleWord{font-size:34px}.hearBtns{gap:8px}.hearBtns button{padding:9px;font-size:14px}
+}
+@media(max-width:740px){
+ .trackLink{flex-wrap:wrap;gap:8px 13px;min-height:94px;align-content:center}.trackInfo{flex:auto;width:100%;display:flex;flex-direction:column;gap:2px;text-align:center;order:2}
+ .trackLink:before{left:-45px;top:-64px}.trackLink .trackTally{padding:3px 7px;font-size:12px}
+ .blockLetters i{width:24px;height:26px;font-size:17px;border-radius:6px}.blockLetters i:nth-child(2){transform:translateY(-3px)}
+ .letterGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.letterCell{padding:4px;min-height:64px;font-size:24px;gap:0}
+ .letterCell .wi{width:23px;height:24px}.letterCell:has(.wi){flex-direction:column}.letterCell i{font-size:11px;right:4px}
+ .lessonRows{grid-template-columns:1fr}.trackTabs{flex-wrap:wrap;gap:8px}.trackTabs>div{order:3;width:100%}.trackTabs>div button{flex:1;font-size:15px;padding:9px 0}
+ .trackTabs button{font-size:14px;padding:7px 10px}.abcHero{flex-direction:column;text-align:center;gap:13px;margin:13px 0;padding:15px}
+ .abcHero h2{font-size:24px}.abcHero small{font-size:14px}.abcTotals{justify-content:center;font-size:14px}
+ .abcHeroAction{gap:6px}.abcHeroAction button{padding:9px 15px;font-size:16px}.abcHeroAction span{font-size:14px}
+ .abcPanel{border-radius:18px;margin:14px 0;padding:14px 11px 18px}.abcHead h3{font-size:17px}.abcHead button,.abcHead small{font-size:12px}
+ .abcHead button{padding:8px}.abcHead{margin-bottom:10px}.lessonRows button b{font-size:16px}.lessonRows small{font-size:12px}
+ #abcPage .wSection{padding:17px 12px 22px}.letterPanel{gap:9px;flex-direction:column}
+ .bigGlyph{font-size:86px;line-height:1.16}.letterFace,.exampleFace{padding:12px 6px;border-radius:17px;gap:6px}
+ .traceButton{padding:5px}.exampleFace{flex-direction:row;gap:9px;flex-wrap:wrap}.cardArt>.wi{width:61px;height:66px}
+ .exampleWord{font-size:28px}.exampleFace .hear{padding:7px}.exampleFace>span{font-size:16px}
+ .mouthTip{margin:14px auto 0;text-align:left;font-size:14px}.mouthTip b{display:block}
+ .abcButtons{margin-top:16px;gap:10px}.abcButtons button{font-size:15px;padding:10px 14px}
+ .quizSound{margin:14px 0}.abcChoices,.soundBlocks,.joinParts,.joinGaps,.abcMedals{gap:8px}
+ .quizPick{min-height:103px;font-size:43px;min-width:0;border-radius:15px;padding:5px}
+ .imagePick .wi{width:60px;height:60px}
+ .soundPiece,.joinParts button,.joinGaps i,.abcMedals b{min-width:0;flex:1;padding:8px 2px;font-size:31px;border-radius:14px;min-height:60px}
+ .abcMedals b{font-size:22px}.soundPiece small{font-size:13px}.combine .cardArt>.wi{width:106px;height:100px}
+ .soundBlocks,.joinGaps,.joinParts{width:100%;margin:12px auto}.abcReply{font-size:22px}
+ #abcFeedback{flex-wrap:wrap;gap:9px;min-height:108px}.abcReply .ws{font-size:16px}.abcFoot{font-size:13px}
+}
+@media(max-width:520px){
+ .learnTracks{gap:10px;margin-top:13px}.trackLink{padding:12px 4px 9px;border-radius:16px;gap:7px 10px}.trackInfo b{font-size:17px}
+ .trackInfo small{font-size:11px}.trackTabs>div button{font-size:14px}.abcHeroAction .primary{min-height:40px}.trackLink .trackTally{font-size:11px}
+}
+@media(max-width:365px){.blockLetters i{width:19px;font-size:15px;height:23px}.letterCell{font-size:21px}.trackInfo small{font-size:10px}.abcMedals b{font-size:18px}}

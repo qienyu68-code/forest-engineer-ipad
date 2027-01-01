@@ -8,3 +8,17 @@ node_modules/
 Thumbs.db
 *.zip
 *.log
+dist/
+private/
+profiles/
+backups/
+*.sprout
+*.mp3
+*.ogg
+*.wav
+*.webp
+*.pdf
+*.png
+*.jpg
+*Offline.html
+Sprout-*.json

@@ -1,0 +1,149 @@
+.puzBoard {
+  color:#194755;
+  display:grid;
+  grid-template-columns:minmax(0, .78fr) minmax(0,1.22fr);
+  align-items:center;
+  gap:clamp(18px,3vw,42px);
+  background:radial-gradient(#74b7a921 1.25px,transparent 1.25px) 0 0/16px 16px,#e8f8f1;
+  padding:clamp(24px,3vw,38px);
+  border-radius:22px;
+  text-align:center;
+}
+.puzPostcard {
+  position:relative;
+  background:#fff;
+  border-radius:19px;
+  box-shadow:0 5px #cbdfd6,0 7px 18px #00473213;
+  padding:10px 10px 20px;
+}
+.puzPostcard::before {
+  content:'';
+  background:repeating-linear-gradient(45deg,#ffdc7e,#ffdc7e 7px,#ffebac 7px,#ffebac 14px);
+  opacity:.9;
+  width:26%;
+  height:25px;
+  position:absolute;
+  top:-10px;
+  left:37%;
+  transform:rotate(-4deg);
+  border-radius:3px;
+}
+.puzScene {overflow:hidden;border-radius:13px}
+.puzScene>svg {width:100%;height:auto}
+.puzBoard .puzHear {margin-top:14px;font-size:17px;min-height:48px;padding:11px 22px}
+.puzHear .icon {width:24px;height:24px}
+.puzWork {
+  padding:24px 16px 19px;
+  background:#fffef8;
+  border:1px solid #e3e7d6;
+  border-radius:23px;
+  box-shadow:0 5px #d7e5d9;
+}
+.puzPrompt {
+  font-size:clamp(17px,1.9vw,22px);
+  font-weight:800;
+  line-height:1.4;
+}
+.puzSentence,.puzTray,.puzTools {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.puzSentence,.puzTray {
+  gap:12px 8px;
+  font:700 clamp(22px,2.25vw,28px)/1.25 SproutABC,Arial,sans-serif;
+}
+.puzSentence {padding:18px 0 4px}
+.puzPiece {display:inline-flex;align-items:baseline;gap:2px}
+.puzBoard .puzSlot,.puzBoard .puzTile {
+  min-width:50px;
+  min-height:54px;
+  padding:8px 13px;
+  border-radius:13px;
+  font:inherit;
+  white-space:nowrap;
+}
+.puzBoard span.puzSlot {
+  display:inline-grid;
+  place-items:center;
+  border:2px dashed #b8d6ce;
+  background:#f4faf6;
+  color:#52766e;
+  width:calc(var(--letters) * .54em + 28px);
+}
+.puzBoard span.puzSlot::first-line {font-size:18px}
+.puzBoard .puzNext.puzSlot {background:#fff2c2;border-color:#dc951a;color:#8b4a00}
+.puzBoard .puzFilled {background:#c7f1df;color:#075b46;box-shadow:0 3px #75c7aa}
+.puzBoard .puzNote {
+  color:#267262;
+  font-weight:700;
+  font-size:16px;
+  padding:0 3px;
+  margin:15px 0 13px;
+  line-height:1.45;
+}
+.puzBoard .puzTry {color:#99441f}
+.puzTray {
+  border-radius:18px;
+  background:#fff2ce;
+  padding:17px 12px 22px;
+  gap:14px 10px;
+  box-shadow:inset 0 3px #f7e5b0;
+}
+.puzBoard .puzTile {
+  color:#204552;
+  background:white;
+  border:2px solid #f1d492;
+  box-shadow:0 5px #dfb354;
+}
+.puzBoard .puzTile:enabled:hover {border-color:#259a81;box-shadow:0 5px #159879;background:#f1fffa;filter:none}
+.puzBoard .puzTile:enabled:active {transform:translateY(3px);box-shadow:0 2px #159879}
+.puzBoard .puzTile:disabled {opacity:1;color:#9a783c;border-color:transparent;background:#f6e4b7;box-shadow:none}
+.puzBoard .puzTile.puzMiss {border-color:#f39063;background:#ffebdc;box-shadow:0 5px #e98552}
+.puzBoard .puzTile.puzHinted {background:#ffdf58;color:#65380c;border-color:#e9a620;box-shadow:0 4px #d78e09,0 0 0 5px #ffd6495c}
+.puzTools {gap:12px;margin-top:17px}
+.puzBoard .puzUndo,.puzBoard .puzClue {
+  padding:8px 16px;
+  min-height:45px;
+  font-size:16px;
+  font-weight:750;
+  color:#235e63;
+  background:#e8f3f0;
+  border-radius:15px;
+}
+.puzBoard .puzClue {background:#ffefb4;color:#845115}
+@media(prefers-reduced-motion:no-preference){
+  .puzTile.puzHinted {animation:puzTap .5s ease-in-out 2}
+  .puzTile.puzMiss {animation:puzWiggle .36s ease-in-out}
+  @keyframes puzTap {50%{transform:translateY(-5px)}}
+  @keyframes puzWiggle {25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+}
+@media(max-width:960px){
+  .puzBoard {padding:23px 16px;gap:14px;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+  .puzWork {padding:18px 12px}
+  .puzBoard .puzSlot,.puzBoard .puzTile {min-width:46px;min-height:48px;padding:7px 10px}
+  .puzBoard span.puzSlot {width:calc(var(--letters) * .54em + 21px)}
+  .puzTray {padding:14px 7px 18px}
+}
+@media(max-width:740px){
+  .puzBoard {display:flex;flex-direction:column;gap:14px;padding:15px 10px}
+  .puzPostcard {display:flex;align-items:center;justify-content:center;width:100%;gap:10px;padding:7px 8px 8px}
+  .puzPostcard::before {height:17px;top:-6px;width:18%;left:17%}
+  .puzScene {width:min(58%,260px)}
+  .puzBoard .puzHear {padding:9px 10px;font-size:15px;gap:5px;margin:0;white-space:nowrap}
+  .puzWork {width:100%;padding:15px 8px 12px;border-radius:17px}
+  .puzSentence {padding:12px 0 2px;gap:10px 6px}
+  .puzTray {gap:12px 7px;padding:12px 6px 16px;border-radius:14px}
+  .puzBoard .puzNote {margin:11px 0;font-size:15px}
+  .puzBoard .puzSlot,.puzBoard .puzTile {padding:6px 9px;min-height:46px;min-width:44px}
+  .puzTools {margin-top:12px;gap:8px}
+  .puzBoard .puzUndo,.puzBoard .puzClue {padding:8px 12px;font-size:15px}
+}
+@media(max-width:390px){
+  .puzBoard {padding:12px 6px;gap:11px}
+  .puzBoard .puzHear {flex-direction:column;gap:4px;padding:8px;font-size:14px}
+  .puzBoard .puzSlot,.puzBoard .puzTile {padding:6px 7px}
+  .puzSentence,.puzTray {font-size:20px;column-gap:5px}
+  .puzBoard .puzNote {font-size:14px}
+}

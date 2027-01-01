@@ -1,0 +1,202 @@
+.huntBoard {
+  color:#194956;
+  background:#fff;
+  border:1px solid #d2e5df;
+  border-radius:26px;
+  box-shadow:0 5px #dce9e1;
+  overflow:hidden;
+  text-align:center;
+}
+.huntTop,.huntTrail,.huntTools,.huntMessage,.huntPicture,.huntCaption,.huntAnswerTop,.huntWord,.huntLineHelp,.huntMeaning,.huntPrize p {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.huntTop {
+  padding:10px 24px;
+  min-height:65px;
+  gap:16px;
+  background:#fcfffc;
+  border-bottom:1px solid #d6ebe3;
+}
+.huntTop strong {font-size:20px;white-space:nowrap}
+.huntTop .huntBack {min-height:44px;background:#e9f6ed;color:#096652;font-weight:750}
+.huntTrail {margin-left:auto;gap:6px}
+.huntTrail svg {width:37px}
+.huntProgress {font:700 20px/1.5 SproutABC,Arial,sans-serif;white-space:nowrap}
+.huntScene {
+  background:linear-gradient(#a2e5f5,#e5fff9 64%,#9ae5df);
+  min-height:clamp(215px,22vw,273px);
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  isolation:isolate;
+  padding:18px 6% 25px;
+  gap:3%;
+}
+.huntBay {position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.huntFox {
+  position:relative;
+  width:clamp(135px,18vw,208px);
+  align-self:flex-end;
+}
+.huntFox::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  bottom:-4%;
+  left:-8%;
+  width:125%;
+  height:21%;
+  border-radius:50%;
+  background:radial-gradient(ellipse,#e5ae58 0%,#fcd47d 45%,#ffeba8 47% 69%,#ffcc71 70%);
+  box-shadow:0 6px 0 #ffbd62,0 10px 0 3px #d6ffff;
+}
+.huntFox svg {width:100%;height:auto}
+.huntBubble {
+  position:relative;
+  background:#fffeef;
+  border-radius:29px;
+  padding:14px clamp(20px,3vw,46px) 25px;
+  box-shadow:0 5px #2d857931;
+}
+.huntBubble::before {
+  content:"";
+  position:absolute;
+  top:44%;
+  left:-16px;
+  width:20px;
+  height:25px;
+  background:#fffeef;
+  clip-path:polygon(0 55%,100% 0,100% 100%);
+}
+.huntMessage {font-size:clamp(18px,2vw,23px);min-height:60px;font-weight:800}
+.huntTools {margin-top:7px;gap:11px}
+.huntBoard .huntHear,.huntBoard .huntHint,.huntBoard .huntNext {min-height:49px;font-weight:800;padding:10px 17px;font-size:17px}
+.huntHear {min-width:139px}
+.huntHear .wi {width:28px;height:28px}
+.huntBoard .huntHint {background:#fff1be;color:#805115;box-shadow:0 4px #ebce7d}
+.huntBoard .huntHint[aria-expanded=true] {background:#fff9e9;box-shadow:inset 0 0 0 2px #e4ca83}
+.huntOptions {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2vw,25px);
+  background:linear-gradient(#fff0c0 0%,#fffaeb);
+  padding:17px 5% 29px;
+}
+.huntEn {font-family:SproutABC,Arial,sans-serif;font-weight:700;line-height:1.3}
+.huntBoard .huntChoice {
+  position:relative;
+  min-height:clamp(84px,8.3vw,114px);
+  font-size:clamp(25px,3.16vw,40px);
+  color:#193f4b;
+  padding:12px;
+  border-radius:21px;
+  border:2px solid #ebcb86;
+  box-shadow:0 6px 0 #ddb768,0 10px 15px #9a6c2a18;
+  background:#fff;
+}
+.huntBoard .huntChoice:enabled:hover {border-color:#1b9486;box-shadow:0 6px #119281;filter:none;background:#f4fffa}
+.huntBoard .huntChoice:enabled:active {transform:translateY(4px);box-shadow:0 2px 0 #0a8074}
+.huntBoard .huntChoice:disabled {opacity:.78}
+.huntBoard .huntChoice.huntMiss {box-shadow:none;opacity:.57;background:#f4f5ee;border-color:#cedbd6}
+.huntLetter {
+  position:absolute;
+  left:9px;
+  top:9px;
+  width:24px;
+  height:24px;
+  color:#745323;
+  background:#fff2c7;
+  border-radius:50%;
+  font:700 14px/24px Arial,sans-serif;
+}
+.huntCaption {padding:15px 8px;font-size:15px;color:#516966;flex-wrap:wrap;gap:5px}
+.huntAnswer,.huntPrize {padding:24px 15px 29px;background:linear-gradient(180deg,#e6fcf7,#fefcf4)}
+.huntAnswerTop {gap:clamp(14px,3vw,39px);text-align:left;margin-bottom:22px}
+.huntAnswer .huntPicture {
+  background:#fff;
+  width:164px;
+  aspect-ratio:1;
+  border-radius:50%;
+  border:5px solid #ffdf75;
+  box-shadow:0 4px #ffc558;
+}
+.huntAnswerTop b {color:#0b7965;font-size:18px}
+.huntWord {justify-content:flex-start;margin:2px 0 9px;flex-wrap:wrap;gap:0 10px;font-size:20px;font-weight:750}
+.huntWord .huntEn {font-size:clamp(34px,4vw,49px)}
+.huntBoard .huntLine {
+  background:white;
+  border:1px solid #d9ebe6;
+  box-shadow:0 4px #d8e8df;
+  flex-wrap:wrap;
+  padding:14px 24px;
+  gap:4px 18px;
+  max-width:100%;
+}
+.huntLineHelp {font-size:16px;color:#076657;font-weight:750;gap:6px}
+.huntLine [lang=en] {font:700 clamp(21px,2.5vw,30px)/1.45 SproutABC,Arial,sans-serif}
+.huntLine strong {color:#068570}
+.huntAnswer p,.huntPrize p {margin:12px auto 18px;font-size:16px;color:#406467}
+.huntBoard .huntNext {min-width:162px}
+.huntPrize>.wi {width:60px;height:60px;margin:0 auto 6px}
+.huntPrize h2 {font-size:25px}
+.huntCollection {display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.huntBoard .huntGem {background:#fff;border:1px solid #c9e5dc;box-shadow:0 4px #cfe7dc;flex-direction:column;min-width:136px;gap:4px}
+.huntGem .huntEn {font-size:23px}
+.huntMeaning {gap:5px;color:#23685f;font-size:15px}
+.huntMeaning .wi {width:20px;height:20px}
+@media (prefers-reduced-motion:no-preference){
+  .huntPlaying .wi {animation:huntPulse .75s ease-in-out infinite alternate}
+  .huntAnswer .huntPicture,.huntPrize>.wi {animation:huntRise .33s ease-out}
+  @keyframes huntPulse {from{transform:scale(.93)}to{transform:scale(1.13)}}
+  @keyframes huntRise {from{opacity:.4;transform:translateY(11px) scale(.91)}to{opacity:1;transform:none}}
+}
+@media(max-width:920px){
+  .huntBoard .huntChoice {padding:21px 5px 8px}
+  .huntLetter {top:4px;left:7px;width:20px;height:20px;line-height:20px;font-size:12px}
+  .huntBoard .huntGem {min-width:116px;padding:12px 9px}
+  .huntGem .huntEn {font-size:20px}
+}
+@media(max-width:680px){
+  .huntBoard {border-radius:20px}
+  .huntTop {padding:7px 11px;gap:8px;min-height:54px}
+  .huntTop strong {font-size:16px}
+  .huntTop .huntBack {padding:8px 9px;font-size:14px;gap:5px}
+  .huntTrail {gap:1px}
+  .huntTrail svg {width:clamp(17px,5.7vw,32px)}
+  .huntProgress {font-size:16px}
+  .huntScene {padding:12px 10px 19px 5px;min-height:166px;gap:4%}
+  .huntFox {width:26%}
+  .huntBubble {padding:8px 10px 14px;border-radius:19px}
+  .huntBubble::before {height:19px;width:14px;left:-12px}
+  .huntMessage {font-size:clamp(14px,4vw,18px);min-height:51px}
+  .huntMessage svg {width:48px;height:48px}
+  .huntTools {gap:7px;margin-top:3px}
+  .huntBoard .huntHear,.huntBoard .huntHint {padding:8px 10px;font-size:15px;min-height:45px;gap:5px;min-width:auto}
+  .huntHear .wi {width:21px;height:21px}
+  .huntOptions {grid-template-columns:1fr;gap:13px;padding:8px 6% 20px}
+  .huntBoard .huntChoice {min-height:59px;padding:9px 22px;font-size:28px;border-radius:16px;box-shadow:0 4px #ddb768}
+  .huntLetter {top:calc(50% - 12px);left:15px;width:24px;height:24px;font-size:14px;line-height:24px}
+  .huntCaption {font-size:13px;padding:11px 7px}
+  .huntWord {display:block;font-size:17px}
+  .huntWord .huntEn {display:block;font-size:clamp(26px,7vw,34px)}
+  .huntAnswer .huntPicture {width:clamp(90px,30vw,134px)}
+  .huntAnswer .huntPicture svg {width:88%;height:auto}
+  .huntAnswerTop b {font-size:16px}
+  .huntBoard .huntLine {padding:10px 14px;flex-direction:column}
+  .huntAnswer,.huntPrize {padding:20px 9px 24px}
+  .huntCollection {gap:10px}
+  .huntBoard .huntGem {min-width:90px;padding:9px 7px}
+  .huntGem .huntEn {font-size:18px}
+  .huntGem>svg {width:54px;height:54px}
+}
+@media(max-width:390px){
+  .huntTop {padding-inline:8px;gap:6px}
+  .huntTop .huntBack svg {display:none}
+  .huntBoard .huntHear,.huntBoard .huntHint {padding:8px 6px;font-size:14px}
+  .huntScene {gap:10px}
+  .huntBubble {padding-inline:6px}
+}

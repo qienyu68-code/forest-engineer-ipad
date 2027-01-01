@@ -1,0 +1,17 @@
+#oxPractice,.controls.inPractice{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.controls.inPractice,#oxPractice[hidden],#oxPractice [hidden]{display:none}
+#oxPractice{border-radius:16px;margin-top:9px;padding:10px 6px 12px;color:#075f56;background:#e4f4eb}
+.startOx{background:#ede8ff;color:#553390;box-shadow:0 3px #d4c9ed}
+.oxTurn{color:#583590;text-decoration:underline;text-decoration-color:#c9adeb;text-underline-offset:.15em}
+.oxReview{display:block;text-align:center;margin-top:14px}
+.controls:has(#oxFollow) button:not(.play){padding:9px 11px}
+#sub .spokenWord{white-space:nowrap}
+@media(max-width:720px){
+ #oxNote{width:100%;text-align:center}
+ #oxPractice button{padding:9px 10px;font-size:15px}
+ #oxPractice{gap:6px}
+}
+#tabs{display:flex;flex-wrap:wrap;justify-content:center;margin:0 auto 16px;max-width:500px;gap:4px}
+#tabs button{font-size:15px;min-width:0;flex:1;padding:8px 5px;color:#176153;background:#e3f2ec}
+#tabs button.on{color:white;background:#087967}
+@media(max-width:400px){#tabs button{font-size:14px;gap:5px}#tabs svg{width:16px}}

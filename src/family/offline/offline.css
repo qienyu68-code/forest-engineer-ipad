@@ -1,0 +1,11 @@
+.localStatus{display:flex;align-items:center;gap:9px;color:#095f55;background:#e6f7ed;padding:11px 15px;border-radius:14px}
+.localStatus svg{height:21px;width:21px}
+.localStatus.warn{color:#764116;background:#fff3d3}
+#inside .localHint{color:#506e69;font-size:14px;line-height:1.6}
+.studyGrid{border-collapse:collapse;width:100%;font-size:14px;text-align:center;font-variant-numeric:tabular-nums}
+.studyGrid tr{border-bottom:1px solid #dfeee9}
+.studyGrid thead{background:#ecf7ef;color:#076756}
+.studyGrid th,.studyGrid td{white-space:nowrap;padding:10px 5px}
+.studyGrid th:first-child{text-align:left;white-space:normal}
+.multi #notes{line-height:1.55}
+@media(max-width:480px){.studyGrid{font-size:12px}.studyGrid th,.studyGrid td{padding:9px 3px}.localStatus{font-size:14px}}

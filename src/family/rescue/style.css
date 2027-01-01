@@ -1,0 +1,53 @@
+.rvWarn{box-shadow:0 0 0 3px #ffc358!important;background:#fff1ce!important}
+.rvTop,.rvFolder>div,.rvPoint,.rvRow,.rvGlyph{display:flex;align-items:center;gap:12px}
+.rvTop{padding:14px 16px;border-radius:19px;background:linear-gradient(120deg,#dcf6eb,#d6f0f8);color:#175653}
+.rvTop.caution,.rvError{background:#fff0cd;color:#744216;padding:12px;border-radius:14px}
+.rvTop strong{display:block;font-size:20px;overflow-wrap:anywhere}
+.rvTop small,.rvFolder small,.rvPoint small{font-size:14px;color:#436265;font-weight:600;display:block;margin-top:4px;line-height:1.5}
+.rvBadge{width:72px;height:74px}
+.rvTop .localStatus{background:none;font-size:15px;color:inherit;padding:1px 0}
+.rvControls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 19px}
+.rvControls button{padding:12px 6px;min-height:48px;font-size:16px}
+.rvHistory{background:#e7e4ff;color:#4d4286;box-shadow:0 4px #cec8ef}
+.rvFolder{background:white;border-radius:18px;border:1px solid #dae8df;padding:15px}
+.rvFolder>div>div{min-width:0;overflow-wrap:anywhere}
+.rvFolder .icon{width:28px;height:28px;color:#227865}
+.rvFolder small{font-size:13px}
+.rvFolder p{margin-top:8px;font-size:13px;line-height:1.55}
+.rvFolder .rvRow{margin-top:12px;gap:8px;flex-wrap:wrap}
+.rvRow button{font-size:14px;padding:9px 12px}
+.rvLink{color:#076458;padding:6px 2px;font-size:15px}
+.rvError{margin-block:10px}
+.rvList p,.rvPreview p{margin-block:8px}
+.rvPoint{width:100%;justify-content:start;text-align:left;border:1px solid #d4e4df;background:white;border-radius:18px;margin:12px 0;padding:13px}
+.rvPoint .rvGlyph{justify-content:center;flex-shrink:0;width:46px;height:46px;border-radius:15px;background:#e1f5f0;color:#137f6a}
+.rvPoint>.icon{margin-left:auto;color:#1e796f}
+.rvPoint span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.rvPoint em{display:inline-block;background:#fff0c1;padding:3px 8px;border-radius:12px;color:#814b1c;font-size:13px;font-weight:700}
+.rvPreview .rvTop{margin-top:9px}
+.rvStats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.rvStats div{display:grid;text-align:center;align-content:center;min-height:66px;background:#eef5eb;border-radius:13px;padding:6px 2px;overflow-wrap:anywhere}
+.rvStats b{font-size:21px;color:#176453}
+.rvStats small{font-size:13px;color:#40645d}
+#popup:has(.rvHome,.rvList,.rvPreview){width:min(590px,94%);max-height:93dvh}
+#popup:has(.rvHome,.rvList,.rvPreview) #inside{max-height:calc(93dvh - 84px)}
+#popup:has(.rvHome,.rvList,.rvPreview) #message:not([hidden]){position:absolute;bottom:0;left:0;right:0;margin:0;background:#0d5053;color:white;pointer-events:none}
+#popup:has(.rvHome,.rvList,.rvPreview):has(#message:not([hidden])) #inside{padding-bottom:100px}
+@media(max-width:480px){
+ .rvBadge{width:54px;height:58px}
+ .rvTop{padding:12px;gap:10px}
+ .rvTop strong{font-size:17px}
+ .rvTop small,.rvPoint small{font-size:12px}
+ .rvControls button{font-size:14px;gap:5px}
+ .rvControls .icon{width:18px}
+ .rvPoint{padding:10px;gap:8px}
+ .rvPoint .rvGlyph{width:32px;height:38px;border-radius:10px}
+ .rvPoint em{font-size:12px}
+ .rvStats{grid-template-columns:repeat(3,1fr)}
+ .rvStats div{min-height:58px}
+ .rvFolder{padding:12px}
+}
+@media(max-width:360px){
+ .rvPoint .rvGlyph,.rvControls .icon{display:none}
+ .rvControls{gap:7px}
+}

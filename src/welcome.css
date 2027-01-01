@@ -1,0 +1,89 @@
+#welcome{
+  position:fixed;inset:0;z-index:99999;overflow:auto;touch-action:pan-y pinch-zoom;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(167deg,#ddf6ff 0%,#effcf9 53%,#fff7da 100%);
+  color:#173f45;color-scheme:light;
+  font:500 16px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  text-align:left;-webkit-text-size-adjust:100%;
+}
+#welcome,#welcome *{box-sizing:border-box}
+#welcome[hidden],#welcome [hidden],#welcome #pack-note:empty{display:none!important}
+#welcome .wb-wrap{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+  max-width:1160px;min-height:100%;margin:auto;
+  padding:max(24px,env(safe-area-inset-top)) max(36px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(36px,env(safe-area-inset-left));
+}
+#welcome p,#welcome h1,#welcome h2{margin:0}
+#welcome .wb-brand{display:flex;align-items:center;justify-content:flex-start;border:0;padding:0;gap:11px;margin:0 0 clamp(16px,4vh,52px)}
+#welcome .wb-brand svg{width:49px;height:auto}
+#welcome h1{font-size:clamp(20px,2.3vw,26px);font-weight:900;color:#086e62;letter-spacing:.02em}
+#welcome h1 span{color:#df8323}
+#welcome .wb-spread{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(350px,1fr);align-items:center;gap:clamp(16px,4vw,58px)}
+#welcome .wb-scene svg{width:100%;height:auto;display:block;filter:drop-shadow(0 15px 10px #42777e1a)}
+#welcome .wb-entry{
+  background:#fffffff5;padding:clamp(27px,3.5vw,46px) clamp(24px,3vw,42px) 27px;
+  border:1px solid #d4ece3;border-radius:32px;box-shadow:0 5px 0 #ceeadd,0 18px 42px #1349380c;
+  text-align:center;overflow-wrap:anywhere;
+}
+#welcome h2{font-weight:900;letter-spacing:.01em;font-size:clamp(27px,3.1vw,38px);line-height:1.3}
+#welcome .wb-lead{font-size:clamp(16px,1.55vw,19px);color:#42626a;margin-top:10px}
+#welcome .wb-button{
+  position:relative;overflow:hidden;display:flex;gap:10px;align-items:center;justify-content:center;
+  width:100%;min-height:60px;margin-top:28px;
+  color:#fff;font-family:inherit;font-size:20px;font-weight:800;line-height:1.3;
+  padding:13px 18px;border:0;background:#007d69;border-radius:18px;
+  box-shadow:0 5px 0 #005849;cursor:pointer;touch-action:manipulation;
+}
+#welcome .wb-button:active{transform:translateY(3px);box-shadow:0 2px 0 #005849}
+#welcome .wb-button:focus-within{outline:3px solid #2c6bbc;outline-offset:6px}
+#welcome .wb-button:disabled,#welcome .wb-file:has(input:disabled){opacity:.58;cursor:wait}
+#welcome #course-file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:18px}
+#welcome #launch span{font-size:25px;line-height:1}
+#welcome #pick p{color:#526b70;font-size:16px;margin-top:23px}
+#welcome #pick strong{font-weight:700;color:#1a514c}
+#welcome #pack-note{background:#fff4d8;border-radius:14px;padding:10px 15px;color:#784017;font-weight:650;margin-top:20px}
+#welcome .wb-again{font-size:17px;margin-top:15px;min-height:48px}
+#welcome .wb-private{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  color:#447370;font-size:14px;line-height:1.5;margin-top:22px;padding-top:18px;border-top:1px dashed #c6e1d9;
+}
+#welcome .wb-private svg{flex-shrink:0}
+#welcome .wb-help{
+  margin-top:clamp(28px,6.7vh,76px);align-self:center;text-align:center;
+  color:#44666b;font-size:15px;line-height:1.8;
+}
+#welcome .wb-help strong{color:#17504a;font-weight:750;margin-right:5px}
+@media (max-width:760px),(orientation:portrait) and (max-width:1050px){
+  #welcome .wb-wrap{padding-left:max(19px,env(safe-area-inset-left));padding-right:max(19px,env(safe-area-inset-right))}
+  #welcome .wb-brand{align-self:center;gap:8px;margin-bottom:6px}
+  #welcome .wb-brand svg{width:40px}
+  #welcome .wb-spread{display:flex;flex-direction:column;gap:12px}
+  #welcome .wb-scene{width:min(86vw,47vh,490px)}
+  #welcome .wb-entry{width:min(100%,488px);padding:26px clamp(18px,6vw,42px) 20px}
+  #welcome .wb-help{margin-top:24px;max-width:460px;font-size:14px}
+  #welcome .wb-help strong{display:block;margin:0}
+  #welcome .wb-private{padding-top:14px;margin-top:18px}
+}
+@media(max-width:520px){
+  #welcome .wb-wrap{padding-top:max(15px,env(safe-area-inset-top));padding-bottom:max(15px,env(safe-area-inset-bottom))}
+  #welcome .wb-scene{width:min(82vw,36vh)}
+  #welcome .wb-entry{border-radius:25px;padding:20px 16px 16px}
+  #welcome .wb-button{margin-top:20px;min-height:54px}
+  #welcome #pick p{margin-top:19px;font-size:15px}
+  #welcome .wb-private{font-size:13px;margin-top:14px;padding-top:12px;gap:4px}
+  #welcome .wb-lead{font-size:15px;margin-top:6px}
+}
+@media(orientation:landscape) and (max-height:560px) and (min-width:660px){
+  #welcome .wb-wrap{padding-block:15px}
+  #welcome .wb-brand{align-self:flex-start;margin:0 0 -38px}
+  #welcome .wb-brand svg{width:34px}
+  #welcome .wb-spread{display:grid;grid-template-columns:1fr minmax(300px,1fr)}
+  #welcome .wb-scene{width:100%;max-width:43vw;padding-top:32px}
+  #welcome .wb-entry{padding:17px 16px}
+  #welcome h2{font-size:23px}
+  #welcome .wb-button{margin-top:15px;min-height:48px}
+  #welcome #pick p{margin-top:17px;font-size:14px}
+  #welcome .wb-private{margin-top:12px;padding-top:10px;font-size:13px}
+  #welcome .wb-help{font-size:13px;line-height:1.6;margin-top:15px;max-width:100%}
+  #welcome .wb-help strong{display:inline}
+}

@@ -1,0 +1,4 @@
+#earnStars{top:calc(max(var(--pad),env(safe-area-inset-top)) + 126px);left:var(--sl);color:#6e4602;background:#ffdc71;padding:9px 12px;font-size:14px}
+@media(max-width:870px),(pointer:coarse){#earnStars{top:calc(max(var(--pad),env(safe-area-inset-top)) + 164px)}}
+@media(max-width:700px),(max-height:520px){#earnStars{top:calc(max(var(--pad),env(safe-area-inset-top)) + 60px);left:calc(var(--sl) + 105px);padding:7px 9px;font-size:12px}}
+@media(max-width:385px){#returnClub .icon{display:none}#earnStars{left:calc(var(--sl) + 83px)}}

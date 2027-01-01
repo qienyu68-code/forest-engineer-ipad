@@ -1,0 +1,48 @@
+
+  <canvas id="world" aria-label="芽芽湾三维方块世界"></canvas>
+  <div id="loading"><b>芽芽湾</b><em>Sprout Bay</em><span>正在准备你的世界…</span><noscript>请用启用了 JavaScript 的浏览器打开</noscript></div>
+  <main id="hud" hidden>
+    <div class="top">
+      <button id="map" class="tile" title="旅行地图 (M)"><span id="landscape"></span><span><strong id="location"></strong><small id="region"></small></span><i data-i="down"></i></button>
+      <button id="quest" class="tile" title="探索卡片，想做就做"><i data-i="star"></i><span><strong></strong><small></small></span><i data-i="arrow"></i></button>
+      <div class="options">
+        <button id="save" title="本机存档和备份" class="tile"><i data-i="save"></i><span id="status">存档</span></button>
+        <button id="sound" title="关闭音效" data-i="sound"></button>
+        <button id="full" title="全屏" data-i="full"></button>
+        <button id="help" title="怎么玩 ( ? )" data-i="help"></button>
+      </div>
+    </div>
+    <button id="hello" hidden title="和企鹅邮差交换物品">Hi!</button>
+    <section id="tools" class="group">
+      <button id="build" title="放置方块 (B)"><i data-i="build"></i>搭建</button>
+      <button id="dig" title="拆除方块 (X)"><i data-i="dig"></i>拆除</button>
+      <button id="use" title="认识、浇水、采集 (G)"><i data-i="use"></i>互动</button>
+    </section>
+    <div id="actions">
+      <button id="undo" title="撤销 (Ctrl+Z)" data-i="undo"></button>
+      <button id="redo" title="重做 (Ctrl+Y)" data-i="redo"></button>
+    </div>
+    <div id="dock">
+      <div id="palette"></div>
+      <button id="bag" title="材料背包 (E)"><i data-i="bag"></i>背包</button>
+    </div>
+    <div id="item"></div>
+    <div id="zoom">
+      <button id="near" title="拉近视角" data-i="plus"></button>
+      <button id="reset" title="还原视角 (C)" data-i="camera"></button>
+      <button id="far" title="拉远视角" data-i="minus"></button>
+    </div>
+    <section id="move" class="group">
+      <button id="fly" title="飞行开关 (F)"><i data-i="fly"></i>飞行</button>
+      <button id="descend" title="下降 (Shift)" hidden><i data-i="drop"></i>下降</button>
+      <button id="jump" title="跳跃或上升 (空格)"><i data-i="jump"></i><span>跳跃</span></button>
+    </section>
+    <div id="joystick" aria-label="拖动摇杆走路"><b></b></div>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+  </main>
+  <dialog id="panel" aria-labelledby="title">
+    <header><h2 id="title"></h2><button id="close" data-i="close" title="返回世界"></button></header>
+    <section id="body"></section>
+    <footer id="message" role="status" hidden></footer>
+  </dialog>
+  <input id="upload" type="file" accept=".json,application/json" hidden>

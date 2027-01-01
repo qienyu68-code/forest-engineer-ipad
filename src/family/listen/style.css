@@ -1,0 +1,74 @@
+/* Spoken English stays on the page, next to the picture. */
+.voiceEdition .tPaper,.voiceEdition .talkBody{gap:12px;min-width:0}
+.voiceEdition .tPaper{padding:clamp(16px,1.75vw,25px)}
+.voiceEdition .hearText{padding:0;min-height:0;border-radius:8px;display:block;max-width:100%;text-align:left}
+.voiceEdition .hearText:enabled:hover{background:#e6f7eb;transform:none}
+.voiceEdition .storyTitle{font:inherit;display:inline;vertical-align:baseline}
+.voiceEdition .storyTitle svg{display:inline-block;margin-left:.34em;padding:5px;border-radius:50%;background:#d1f5e7;color:#00745e;vertical-align:middle;width:1em;height:1em;min-width:28px;min-height:28px}
+.voiceEdition .hearText.sounding,.voiceEdition .hearText.sounding:hover{background:#fff1b8;box-shadow:0 0 0 4px #fff1b8}
+.listenDeck{width:100%;background:#f2f8f4;padding:8px;border-radius:18px;box-shadow:inset 0 0 0 1px #daebe2;container-type:inline-size}
+.listenActions,.listenMeta,.soundBars,#listenNote{display:flex;align-items:center}
+.listenActions{gap:6px}
+.listenActions button,.listenAsk,.trainListen{font-size:15px;white-space:nowrap;gap:4px;min-height:48px;line-height:1.2;padding:9px 3px;border-radius:12px;font-weight:750}
+.listenActions button{flex:1}
+.listenActions .icon,.listenAsk .icon,.trainListen .icon{width:19px;height:19px;flex-shrink:0}
+.listenOnce,.listenAsk{background:#007a64;color:white;box-shadow:0 3px #065946}
+.listenThree,.trainListen{background:#d3f3e5;color:#075c50;box-shadow:0 3px #a8dcca}
+.listenEcho{color:#58458e;background:#eae3ff;box-shadow:0 3px #d1c5f0}
+.listenActions .listening{color:#7d3924;background:#ffdc9f;box-shadow:0 3px #f5b663}
+.listenMeta{padding:8px 1px 5px 4px;justify-content:space-between;gap:3px;color:#356259;font-size:14px;font-weight:650}
+#listenNote{gap:6px}
+.listenMeta .voiceRate{border-radius:12px;background:white;box-shadow:0 1px 3px #28625122;font-size:13px;font-weight:700;white-space:nowrap;min-height:34px;padding:5px 10px;color:#205d57}
+.listenMeta .voiceRate[aria-pressed=true]{color:#544288;background:#eee9ff}
+.listenTrack{height:4px;margin:0 4px 1px;border-radius:6px;background:#dceae2;overflow:hidden}
+.listenTrack i{display:block;height:100%;width:0;background:#17a583;border-radius:6px}
+.listenDeck[data-phase=turn]{background:#fff4d6;box-shadow:inset 0 0 0 1px #ffe2ab}
+.listenDeck[data-phase=turn] #listenNote{color:#8b4817}
+.listenDeck[data-phase=turn] .listenTrack i{background:#ed9928}
+.soundBars{gap:2px;height:15px}
+.soundBars i{width:3px;height:90%;background:#07856a;border-radius:5px;animation:speakingBeat .6s ease-in-out infinite alternate}
+.soundBars i:nth-child(even){animation-delay:-.31s}
+.soundBars i:first-child,.soundBars i:last-child{height:56%;animation-delay:-.17s}
+@keyframes speakingBeat{to{transform:scaleY(.28)}}
+.voiceEdition .talkQuestion{margin:0}
+.listenAsk{min-height:39px;padding:7px 16px}
+.voiceEdition .modelLine{margin-top:7px;color:#00785d}
+.voiceTile{width:30%;display:flex;flex-direction:column;min-width:0;gap:10px;align-items:center}
+.voiceTile .railTile{width:100%;flex:1}
+.trainListen{min-height:40px;padding:6px 14px}
+.voiceEdition .mazeListen{margin:0 auto 8px;font-size:clamp(20px,2vw,29px);text-align:center}
+.voiceEdition .mazeListen .icon{display:inline-block;margin-right:6px;color:#04765b;vertical-align:middle}
+#mazeHint .mazeListen{font-size:18px;margin:0}
+@container (max-width:292px){
+ .listenActions button{gap:3px;font-size:14px}
+ .listenActions .icon{width:16px;height:16px}
+ .listenMeta{font-size:13px;padding-left:1px}
+ .listenMeta .voiceRate{padding:4px 7px}
+}
+@container (max-width:247px){
+ .listenActions{gap:4px}
+ .listenActions button{flex-direction:column;min-height:56px;padding:5px 1px}
+ .listenMeta{font-size:12px}
+ .listenMeta .voiceRate{padding:4px;font-size:12px}
+}
+@media(max-width:1020px){
+ .voiceEdition .tPaper,.voiceEdition .talkBody{padding:15px;gap:10px}
+}
+@media(max-width:760px){
+ .voiceEdition .tPaper,.voiceEdition .talkBody{gap:10px}
+ .voiceTile{width:32%;gap:8px}
+ .trainListen{padding:5px;font-size:14px;gap:3px}
+ .trainListen .icon{width:16px}
+ .voiceEdition .mazeListen{font-size:20px;margin-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){.soundBars i{animation:none}}
+.voiceEdition .storyTop h1 span{display:inline-block}
+.voiceEdition .talkQuestion{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.voiceEdition details.meaningHint{margin-top:0}
+.voiceEdition .talkBody .listenDeck{margin-top:3px}
+.voiceEdition .talkBody .listenAsk{padding:7px 11px}
+@media(max-width:370px){
+ .voiceEdition .storyTop h1{font-size:21px}
+ .voiceEdition .storyTop h1 span{font-size:14px}
+ .voiceEdition .storyTitle svg{margin-left:.22em;min-width:25px;min-height:25px}
+}
