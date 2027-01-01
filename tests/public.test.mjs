@@ -40,6 +40,12 @@ test('publish only the app, enforce local-only course data and reload fresh asse
   assert(headers.includes('Cache-Control: no-cache'))
   assert(html.includes('id="course-file"'))
 })
+test('release metadata identifies only the source revision',async()=>{
+  const html=await read('dist/index.html')
+  const sha=process.env.CF_PAGES_COMMIT_SHA
+  const id=/^[a-f0-9]{40}$/.test(sha) ? sha : 'local'
+  assert(html.includes(`<meta name="app-revision" content="${id}">`))
+})
 test('split tiles respect case and punctuation',()=>{
   const parts=splitTiles('Sun, sky!')
   assert.deepEqual(parts.map(t=>t.key),['sun','sky'])

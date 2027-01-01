@@ -39,8 +39,12 @@ function asset(type,content){
   return path
 }
 const policy="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+// Limit published version metadata to the commit provided by Pages.
+const commit=process.env.CF_PAGES_COMMIT_SHA
+const revision=/^[a-f0-9]{40}$/.test(commit) ? commit : 'local'
 const html=`<!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8">
+<meta name="app-revision" content="${revision}">
 <meta http-equiv="Content-Security-Policy" content="${policy}">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ddf6ff">
