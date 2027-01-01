@@ -62,6 +62,7 @@ ${await text('src/shell.html')}
 assets['index.html']=html
 assets['404.html']='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>芽芽湾</title><a href="/">返回芽芽湾</a></html>'
 assets['_headers']=`/*
+  X-App-Revision: ${revision}
   Content-Security-Policy: ${policy}; frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

@@ -45,6 +45,8 @@ test('release metadata identifies only the source revision',async()=>{
   const sha=process.env.CF_PAGES_COMMIT_SHA
   const id=/^[a-f0-9]{40}$/.test(sha) ? sha : 'local'
   assert(html.includes(`<meta name="app-revision" content="${id}">`))
+  const headers=await read('dist/_headers')
+  assert.equal(headers.split('\n').find(line=>line.includes('X-App-Revision:'))?.trim(),`X-App-Revision: ${id}`)
 })
 test('Pages limits recording to this origin and blocks framing',async()=>{
   const headers=await read('dist/_headers')
