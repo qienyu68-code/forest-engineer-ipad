@@ -46,6 +46,13 @@ test('release metadata identifies only the source revision',async()=>{
   const id=/^[a-f0-9]{40}$/.test(sha) ? sha : 'local'
   assert(html.includes(`<meta name="app-revision" content="${id}">`))
 })
+test('Pages limits recording to this origin and blocks framing',async()=>{
+  const headers=await read('dist/_headers')
+  assert.match(headers,/^\/\*\n/)
+  assert(headers.includes('Permissions-Policy: microphone=(self), camera=(), geolocation=()'))
+  assert(headers.includes("frame-ancestors 'none'"))
+  assert(headers.includes('Referrer-Policy: no-referrer'))
+})
 test('split tiles respect case and punctuation',()=>{
   const parts=splitTiles('Sun, sky!')
   assert.deepEqual(parts.map(t=>t.key),['sun','sky'])
