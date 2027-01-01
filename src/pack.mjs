@@ -5,7 +5,7 @@ const check = (ok, message='课件不完整，请重新选择原来的 .sprout �
   if (!ok) throw new Error(message)
 }
 export async function verify(blob){
-  check(blob?.size===bytes, '请选择 Sprout-iPad-0.18.sprout。总备份 JSON 请进入书屋后再恢复。')
+  check(blob?.size===bytes, '请选择 Sprout-iPad-0.18.sprout。进度 JSON 请在「存档」中导入。')
   check(globalThis.crypto?.subtle,'请用 Safari 打开正式的 HTTPS 网址。')
   const hash=await crypto.subtle.digest('SHA-256', await blob.arrayBuffer())
   check(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')===fingerprint)

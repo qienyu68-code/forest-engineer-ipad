@@ -4,14 +4,32 @@
 .flTop strong,.flTop span,.flTop small{display:block}
 .flTop strong{font-size:22px;line-height:1.5}
 .flTop span{font-size:16px;font-weight:700}
-.flTop small,.flTop .localStatus{font-size:13px;line-height:1.55;background:none;padding:0;margin:4px 0 0;color:#315f5b}
+.flTop span b{white-space:nowrap;font-weight:inherit}
+.flTop small{font-size:13px;line-height:1.55;margin-top:4px;color:#315f5b}
+.flTop .localStatus{background:none;padding:0;margin:0 0 3px}
+.flTop .localStatus.warn{color:#8f3b00}
 .flStamp{font-size:14px;color:#395e60;line-height:1.5;margin:12px 0 0;text-align:center}
 .flControls{margin:10px 0 16px}
-.flTransfer{background:#ecf3ff;border:1px solid #dae7fa;padding:14px 16px;border-radius:18px;margin:0 0 12px}
+.flTransfer{margin:18px 0 12px}
 #inside .flTransfer h3{margin:0}
 #inside .flTransfer p,.rvHome h3+p{margin:6px 0;line-height:1.55;font-size:14px}
-.flTransfer .flControls{margin-bottom:5px}
-.flBlue{box-shadow:0 3px #cadbec;color:#19547c;background:#fff}
+.flTransfer .flControls{margin:12px 0 0}
+.flTransfer button{min-height:54px;font-size:17px;font-weight:800}
+.flBlue{box-shadow:0 4px #bdd7ea;color:#144f74;background:#e2f2ff}
+.flLinks{margin:14px 0 10px}
+.flLinks button{color:#245657;font-weight:700;font-size:15px}
+.flLinks button:hover{background:#edf5ef}
+.flMore{border-top:1px solid #d9e6df;margin:0;padding-block:2px}
+.flMore:last-child{border-bottom:1px solid #d9e6df}
+.flMore summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 3px;min-height:48px;color:#285656;touch-action:manipulation}
+.flMore summary::-webkit-details-marker{display:none}
+.flMore summary:focus-visible{outline:3px solid #037cbb;outline-offset:-2px;border-radius:10px}
+.flMore summary>.icon:last-child{margin-left:auto;width:18px}
+.flMore[open] summary>.icon:last-child{transform:rotate(180deg)}
+.flMore p{line-height:1.6;margin:0 0 10px;overflow-wrap:anywhere}
+.flMore .rvFolder{margin-bottom:12px}
+.flMore .flStamp{text-align:left;margin:0}
+.flMore .buttons button{flex:1;min-height:46px}
 .flWorlds{padding:0;max-height:204px;overflow:auto;border:1px solid #dae8df;border-radius:16px;list-style:none}
 .flWorlds li{display:flex;gap:10px;align-items:center;overflow-wrap:anywhere;padding:11px 12px;background:white}
 .flWorlds li+li{border-top:1px solid #dae8df}
@@ -24,8 +42,10 @@
  .flTop strong{font-size:18px}
  .flTop span{font-size:14px}
  .flTop small,.flStamp{font-size:12px}
- .flTransfer{padding:12px}
+ .flTransfer{margin-top:14px}
  .flControls{gap:8px}
  .flControls button{font-size:14px;min-width:0}
+ .flTransfer button{font-size:16px}
+ .flMore summary{font-size:14px}
 }
-@media(max-width:360px){.flArt{width:58px}.flControls button{font-size:13px}}
+@media(max-width:360px){.flArt{width:58px}.flControls button{font-size:13px}.flTransfer button{font-size:15px}}

@@ -138,7 +138,7 @@ function island({root,host,store,alert,modal,guard,act}){
     const {lock}=data
     const tags=[...new Set(Object.values(lock.voices).map(v=>v.credit))]
     modal('单词岛指南','<p>按北京时间，每天选一个主题，认识 5 个单词。听音找图、看图找词都答对才能得到星。答错可以重听，换一题后再来。跨天后未完成的词放入复习。</p>'+
-    (daily?.version==='0.18'?'<p>换电脑或移动网页前，点「存档 → 下载总备份」。含每日一句的文件请用 0.18 或支持该格式的新版恢复。</p>':'<p>换电脑或移动网页前，请用「存档」导出联动备份。旧版 0.7 的联动 JSON 可在这里导入，新版的备份请用对应版本恢复。</p>')+
+    (daily?.version==='0.18'?'<p>进度保存在当前浏览器。换设备或清理浏览数据前，点「存档 → 导出进度」。在新设备打开「存档 → 导入进度」，选择之前导出的 JSON 文件。</p>':'<p>换电脑或移动网页前，请用「存档」导出联动备份。旧版 0.7 的联动 JSON 可在这里导入，新版的备份请用对应版本恢复。</p>')+
     '<h3>录音和图画</h3><p>100 段单词发音来自 KDE GCompris 美式英语词库。'+(['0.12','0.13','0.14','0.15','0.16','0.17','0.18'].includes(daily?.version)?'芽芽湾原创故事配有 Sound 生成的英语示范音，能整句点读和跟读。牛津树仍使用家庭提供的原版美音。':daily?.stories?'芽芽湾故事的重点词可以点听，原创短句供亲子共读。牛津树书架单独保留家庭提供的原版美音。':'故事原句使用家庭提供的六册美音。')+(['0.14','0.15','0.16','0.17','0.18'].includes(daily?.version)?'原创绘本的图词卡优先使用现有单词音，其他词使用 Sound 生成的读音示范。':'')+'插画使用 Microsoft Fluent Emoji Flat 和芽芽湾原创场景。例句为本课程编写。</p>'+
     (school?school.credits():'')+
     '<details><summary>单词录音原件与许可</summary><p>GCompris voices/en_US · 保留原始 Ogg。播放使用 FFmpeg 解码的本机 PCM 副本。62 段由 Art4Apps 提供，文件内署名 Smart4Kids.com（2011，CC BY-SA，含 book）。另有 38 段由 Joshua Shreve 录制（2019，GPL v3+）。以下按词保留上游声明。点击单词可保存相应录音原件。</p><p class="wrapText">https://github.com/KDE/gcompris-data/tree/'+lock.revision+'/voices/en_US</p>'+

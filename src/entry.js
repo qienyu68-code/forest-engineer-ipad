@@ -1,89 +1,87 @@
 import {cache,unpack} from './pack.mjs'
+import {home,decorate} from './quick/home.js'
 
 const el=id=>document.getElementById(id)
-const notice=text=>el('pack-note').textContent=text
-const input=el('course-file')
-let working=false,saved
-function lock(state){
-  working=state
-  input.disabled=state
-  el('launch').disabled=state
-  el('retry').hidden=true
+const input=el('course-file'),panel=el('materials'),gateway=el('gateway')
+const notice=msg=>{el('pack-note').textContent=msg}
+const mode=new URL(location.href).searchParams.get('mode')
+const go=mode=>location.replace(location.pathname+(mode?'?mode='+mode:''))
+let cached=false,reading=false,pending=null,working=false
+decorate()
+function materials(file=null){
+  if(cached&&!reading)return go('')
+  pending=file
+  notice(file?'这份进度含家庭书屋记录。请先放入原课件，再核对进度。':reading?'本机已添加家庭课件。':'')
+  panel.showModal()
 }
-async function run(blob,persist){
-  if(working)return
-  lock(true)
-  notice('正在本机检查课件…')
-  let prepared
-  try{
-    prepared=await unpack(blob)
-  }catch(err){
-    lock(false)
-    saved=null
-    el('pick').hidden=false
-    el('launch').hidden=true
-    notice(err.message?.startsWith('请')||err.message?.startsWith('课件')?err.message:'无法读取文件。请先保存到「我的 iPad」，再重新选择。')
-    return
-  }
-  if(persist){
-    notice('正在把课件保存在这台设备上…')
-    try{
-      await cache(blob)
-    }catch{
-      saved=blob
-      lock(false)
-      el('launch').hidden=false
-      el('pick').hidden=true
-      notice('浏览器无法留存课件。可以继续本次学习，下次需再选一次。请记得下载总备份。')
-      return
-    }
-  }
-  notice('正在打开书屋…')
+document.addEventListener('click',e=>{
+  const path=e.composedPath()
+  if(path.some(n=>n.hasAttribute?.('data-quick-home')))return go('words')
+  if(path.some(n=>n.hasAttribute?.('data-open-materials')))materials()
+})
+panel.oncancel=e=>{if(working)e.preventDefault()}
+panel.onclose=()=>{pending=null}
+el('wbChoose').onclick=()=>input.click()
+function lock(value){
+  working=value
+  input.disabled=value
+  for(const btn of panel.querySelectorAll('button'))btn.disabled=value
+}
+async function launch(prepared,file=null){
+  reading=true
+  gateway.hidden=false
+  el('welcome').hidden=true
   try{
     globalThis.sproutCourse=prepared.course
     document.body.appendChild(prepared.nodes)
     const app=await import('./family/offline/main.js')
     await app.ready
-    delete globalThis.sproutCourse
-    el('welcome').remove()
-    saved=null
+    if(file||mode==='transfer'){
+      history.replaceState(null,'',location.pathname)
+      el('campus').dispatchEvent(new CustomEvent('open-transfer',{detail:file}))
+    }
   }catch{
-    delete globalThis.sproutCourse
-    notice('启动未完成。请保留存档，关闭其他书屋页面后重试。')
-    el('pick').hidden=el('launch').hidden=true
-    el('retry').hidden=false
-  }
+    gateway.textContent='书屋未能打开，请保留存档并刷新。'
+  }finally{delete globalThis.sproutCourse}
 }
-input.addEventListener('change',async()=>{
+input.onchange=async()=>{
   const file=input.files[0]
   input.value=''
   if(!file||working)return
-  if(file.size>70*1024*1024){notice('文件太大，请选择 Sprout-iPad-0.18.sprout。');return}
-  // Keep an independent copy, not a file reference that could be moved later.
+  if(file.size>70*1024*1024)return notice('请选择 Sprout-iPad-0.18.sprout。')
   lock(true)
-  notice('正在读取本机课件…')
+  notice('正在本机检查课件…')
   try{
     const local=new Blob([await file.arrayBuffer()],{type:'application/octet-stream'})
-    lock(false)
-    await run(local,true)
-  }catch{
-    lock(false)
-    notice('读取失败，请从「我的 iPad」中重新选择课件。')
-  }
-})
-el('retry').onclick=()=>location.reload()
-el('launch').onclick=()=>run(saved,false)
-async function open(){
-  lock(true)
-  notice('正在查看本机书架…')
-  try{
-    saved=await cache()
-    if(saved){
-      el('pick').hidden=true
-      el('launch').hidden=false
-      notice('本机已有家庭课件')
-    }else notice('')
-  }catch{notice('未能打开本机书架。可重新选择课件，请避免使用无痕浏览。')}
-  lock(false)
+    const prepared=await unpack(local)
+    await cache(local)
+    // Only one instance of the 3D engine can own the canvas on a page.
+    if(reading||document.body.hasAttribute('data-quick-game')){
+      go(pending?'transfer':'')
+      return
+    }
+    const transfer=pending
+    panel.close()
+    cached=true
+    history.replaceState(null,'',location.pathname)
+    await launch(prepared,transfer)
+  }catch(e){
+    notice(e.name==='Error'?e.message:'未能保存课件。请检查本机可用空间，并使用普通浏览窗口。')
+  }finally{lock(false)}
 }
-open()
+async function open(){
+  let warning=''
+  try{
+    const saved=await cache()
+    if(saved){
+      if(mode!=='words')return launch(await unpack(saved))
+      cached=true
+    }
+  }catch{warning='未能读取本机课件。原进度保留，可从家庭书屋重新添加。'}
+  await home({cached,warning,materials,transfer:()=>go('transfer')})
+  gateway.hidden=true
+  el('welcome').hidden=false
+}
+open().catch(()=>{
+  gateway.textContent='无法读取本机进度，请关闭其他书屋页面后刷新。请保留已有存档。'
+})

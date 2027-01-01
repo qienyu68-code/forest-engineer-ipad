@@ -1,0 +1,11 @@
+/* The save icon leads to one combined transfer screen in the book room. */
+body.quickBay #panel [data-do="export"],
+body.quickBay #panel [data-do="import"],
+body.quickBay #panel:has([data-do="new"]) #body > p:not(.warn),
+body.quickBay #hud:has(#save.warn) #gateToggle {display:none}
+body.quickBay #gateToggle {background:#e5fff6}
+body.quickBay #schoolTools button {min-height:42px}
+@media(max-width:700px){
+  body.quickBay #schoolTools .icon {display:none}
+  body.quickBay #earnStars {left:calc(var(--sl) + 78px)}
+}

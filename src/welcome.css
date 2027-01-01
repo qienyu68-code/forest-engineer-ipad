@@ -1,89 +1,117 @@
-#welcome{
-  position:fixed;inset:0;z-index:99999;overflow:auto;touch-action:pan-y pinch-zoom;
-  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  background:linear-gradient(167deg,#ddf6ff 0%,#effcf9 53%,#fff7da 100%);
-  color:#173f45;color-scheme:light;
-  font:500 16px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  text-align:left;-webkit-text-size-adjust:100%;
+/* Local learning home, scoped away from the game and the book reader. */
+#welcome,.wb-dialog{--ink:#153f44;--soft:#476b70;--green:#00856f;color:var(--ink);font-family:"Trebuchet MS",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+#welcome{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;background:#faf9f1;z-index:6}
+.wb-wrap{width:min(1100px,92%);margin:auto;padding:max(18px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom))}
+#welcome :is(h1,h2),.wb-dialog h2{margin:0;color:inherit;letter-spacing:0}
+#welcome button,.wb-dialog button{border:0;box-shadow:none;border-radius:17px;min-height:44px;background:white;color:inherit;line-height:1.32}
+#welcome i,.wb-dialog i{display:grid;place-items:center;font-style:normal}
+.wb-bar,.wb-bar h1,.wb-balance,.wb-heading,.wb-kicker,.wb-score,.wb-top,.wb-actions,.wb-local{display:flex;align-items:center}
+.wb-bar{gap:14px;margin-bottom:19px}
+.wb-bar h1{margin-right:auto!important;gap:10px;font-size:26px}
+.wb-bar h1>svg{width:48px}
+.wb-bar h1>span{font-size:18px;padding-left:13px;margin-left:3px;line-height:1;border-left:2px solid #d7ded2;color:#557271}
+.wb-balance,#welcome #wbSave{border-radius:30px;gap:8px;padding:0 19px;height:45px;font-size:17px}
+.wb-balance{background:#ffefb6;color:#865308;font-size:20px}
+.wb-balance svg{width:27px;height:27px}
+#welcome #wbSave{border:1px solid #dfe5db;box-shadow:0 3px 0 #dce6dc}
+.wb-hero{border-radius:32px;background:linear-gradient(110deg,#d2f4ee 0%,#c0f1f1 45%,#a8e4fc 100%);position:relative;overflow:hidden;isolation:isolate}
+.wb-hero:before,.wb-hero:after{content:"";position:absolute;inset:auto -8% -40% 17%;height:62%;border-radius:70% 60% 0 0;background:#98decc;transform:rotate(-6deg);z-index:-2}
+.wb-hero:after{inset:auto 32% -54% -24%;background:#b4ecd3;transform:rotate(8deg)}
+.wb-scene{position:absolute;right:2%;width:51%;height:100%;top:0;pointer-events:none;z-index:-1}
+.wb-scene svg{display:block;width:100%;height:100%;filter:drop-shadow(0 7px 0 #12757b17)}
+.wb-text{padding:clamp(23px,2.6vw,35px) 0 clamp(27px,3vw,40px) 6%}
+.wb-kicker{gap:8px;font-size:16px;color:#08755f}
+.wb-kicker span{font-size:14px;background:#ffffffab;padding:3px 11px;border-radius:20px}
+#welcome .wb-text h2{font-size:clamp(36px,4.5vw,55px);line-height:1.24;margin:12px 0 1px;font-weight:900;letter-spacing:.015em}
+#wbEnglish{font-size:clamp(19px,2.3vw,26px);color:#327375}
+.wb-score{margin:15px 0 17px;gap:12px;font-size:16px}
+#wbPips{display:flex;gap:5px}
+#wbPips i{width:clamp(23px,2.8vw,37px);height:11px;border-radius:8px;background:#fff;box-shadow:inset 0 1px 2px #0c706122}
+#wbPips .done{background:#17ad86}
+#welcome .wb-primary,.wb-dialog .wb-primary{background:#007f69;color:white;box-shadow:0 5px 0 #005b4f;min-height:54px;font-size:19px;font-weight:900;gap:12px;padding:9px 23px}
+#welcome #wbStart{min-width:205px;font-size:21px}
+.wb-heading{justify-content:space-between;margin:24px 1px 14px;color:var(--soft)}
+.wb-heading h2{font-size:23px;color:var(--ink)!important}
+#wbCards,.wb-places,.wb-mini,.wb-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.5vw,20px)}
+#wbCards button,#welcome .wb-places button{border-radius:24px;box-shadow:0 4px 0 var(--edge,#dfebde);background:#fff}
+#wbCards button{flex-direction:column;padding:18px 4px 13px;gap:2px;border:1px solid #f0ede5}
+#wbCards button>.icon{position:absolute;top:13px;right:13px;height:21px;width:21px}
+#wbCards button>i{position:absolute;top:12px;left:12px;background:#008971;border-radius:50%;color:white;padding:2px}
+#wbCards i svg{width:16px;height:16px}
+#wbCards button span,.wb-choices span,.wb-mini span{display:grid;place-items:center;font:normal clamp(39px,5vw,58px)/1 "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;border-radius:50%;background:#fff1d4;width:1.52em;height:1.52em;margin-bottom:4px}
+#wbCards button:nth-child(2) span,.wb-choices button:nth-child(2) span{background:#dcf3fa}
+#wbCards button:nth-child(3) span,.wb-choices button:nth-child(3) span{background:#ffe5e6}
+#wbCards button:nth-child(4) span{background:#ddf6de}
+#wbCards button:nth-child(5) span{background:#f0e8ff}
+#wbCards b{font-size:clamp(18px,2.4vw,26px);overflow-wrap:anywhere}
+#welcome small{font-size:15px;color:var(--soft)}
+.wb-places{margin-top:26px;grid-template-columns:repeat(3,1fr)}
+#welcome .wb-places button{padding:17px 6%;gap:6%;text-align:left;justify-content:start;font-size:clamp(17px,2vw,21px);background:#e0f4dc;--edge:#cae6c9}
+#welcome .wb-places button:nth-child(2){background:#fff0cd;--edge:#f2e2ba}
+#welcome .wb-places button:nth-child(3){background:#deedfc;--edge:#cddff1}
+.wb-places button>i:first-child svg{width:clamp(40px,5vw,59px);height:auto}
+.wb-places button>i:last-child{margin-left:auto}
+.wb-places small{display:block;margin-top:4px;font-size:14px!important}
+.wb-foot{text-align:center;color:#5e7475;font-size:14px;margin:22px 0 4px;font-weight:500}
+#wbWarning{background:#fff0bd;padding:11px 18px;margin:8px 0 15px;border-radius:16px}
+.wb-dialog{width:min(94vw,560px);padding:0 24px 24px;border:0;background:#fffef9;overflow-y:auto;box-shadow:0 7px 0 #d4e4d7,0 20px 60px #0b485639;font-size:16px}
+.wb-dialog::backdrop{background:#12343e80}
+.wb-dialog[open]{display:block}
+.wb-top{position:sticky;z-index:2;top:0;justify-content:space-between;padding:18px 0 12px;background:#fffef9}
+.wb-top h2{font-size:23px}
+.wb-top button{width:44px;background:#edf4ef;border-radius:50%}
+.wb-dialog p{color:var(--soft);line-height:1.65;font-weight:500;margin:4px 0 16px}
+.wb-dialog h3{font-size:19px;margin:20px 0 8px}
+.wb-local{background:#e3f5eb;padding:17px;border-radius:20px;gap:16px}
+.wb-local .icon{width:43px;height:43px}
+.wb-local p{margin:4px 0 0;font-size:15px}
+.wb-actions{gap:12px;margin:14px 0 6px}
+.wb-actions button{flex:1;min-height:54px;font-size:17px;white-space:nowrap;background:#e1f1fc;box-shadow:0 5px #c6e2f5}
+.wb-alert:not(:empty){margin-top:20px;color:#815020;font-size:15px}
+.wb-help,.wb-end{text-align:center}
+.wb-dialog .wb-listen{display:flex;font-size:36px;background:#e0f6f0;margin:10px auto 22px;padding:8px 20px;gap:13px}
+.wb-choices{grid-template-columns:repeat(3,1fr)}
+.wb-choices button{flex-direction:column;border:2px solid #e6eee9;padding:12px 2px;font-size:18px}
+.wb-choices button:disabled{opacity:.6}
+.wb-choices .wb-right:disabled{opacity:1;background:#c9f5de;border-color:var(--green)}
+.wb-choices .wb-tried{border-color:#efaa5b}
+#wbResult{text-align:center;margin-top:20px;color:#06715c}
+#wbNext{display:flex;min-width:150px;margin:16px auto 2px}
+.wb-end strong{display:block;font-size:23px}
+.wb-end svg{margin:4px auto 15px;width:70px;height:70px}
+.wb-mini{gap:5px}
+.wb-mini button{flex-direction:column;font-size:13px;overflow-wrap:anywhere;background:#f2f6ec;padding:7px 2px;gap:0}
+.wb-mini span{font-size:26px;background:transparent}
+.wb-mini b{max-width:100%}
+@media(min-width:701px) and (max-height:800px){
+  .wb-wrap{padding-top:10px}.wb-bar{margin-bottom:13px}.wb-text{padding-top:19px;padding-bottom:25px}
+  #welcome .wb-text h2{font-size:41px;margin-top:7px}.wb-score{margin:10px 0 13px}.wb-heading{margin:18px 0 10px}
+  #wbCards button span{font-size:46px}#wbCards button{padding:12px 3px 10px}.wb-places{margin-top:20px}#welcome .wb-places button{padding-block:13px}
 }
-#welcome,#welcome *{box-sizing:border-box}
-#welcome[hidden],#welcome [hidden],#welcome #pack-note:empty{display:none!important}
-#welcome .wb-wrap{
-  display:flex;flex-direction:column;align-items:stretch;justify-content:center;
-  max-width:1160px;min-height:100%;margin:auto;
-  padding:max(24px,env(safe-area-inset-top)) max(36px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(36px,env(safe-area-inset-left));
+@media(max-width:850px){
+  #welcome .wb-places button{gap:6px;padding-inline:9px}.wb-places button>i:last-child svg{width:17px}
+  .wb-bar h1{font-size:23px}.wb-bar h1>svg{width:39px}
 }
-#welcome p,#welcome h1,#welcome h2{margin:0}
-#welcome .wb-brand{display:flex;align-items:center;justify-content:flex-start;border:0;padding:0;gap:11px;margin:0 0 clamp(16px,4vh,52px)}
-#welcome .wb-brand svg{width:49px;height:auto}
-#welcome h1{font-size:clamp(20px,2.3vw,26px);font-weight:900;color:#086e62;letter-spacing:.02em}
-#welcome h1 span{color:#df8323}
-#welcome .wb-spread{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(350px,1fr);align-items:center;gap:clamp(16px,4vw,58px)}
-#welcome .wb-scene svg{width:100%;height:auto;display:block;filter:drop-shadow(0 15px 10px #42777e1a)}
-#welcome .wb-entry{
-  background:#fffffff5;padding:clamp(27px,3.5vw,46px) clamp(24px,3vw,42px) 27px;
-  border:1px solid #d4ece3;border-radius:32px;box-shadow:0 5px 0 #ceeadd,0 18px 42px #1349380c;
-  text-align:center;overflow-wrap:anywhere;
-}
-#welcome h2{font-weight:900;letter-spacing:.01em;font-size:clamp(27px,3.1vw,38px);line-height:1.3}
-#welcome .wb-lead{font-size:clamp(16px,1.55vw,19px);color:#42626a;margin-top:10px}
-#welcome .wb-button{
-  position:relative;overflow:hidden;display:flex;gap:10px;align-items:center;justify-content:center;
-  width:100%;min-height:60px;margin-top:28px;
-  color:#fff;font-family:inherit;font-size:20px;font-weight:800;line-height:1.3;
-  padding:13px 18px;border:0;background:#007d69;border-radius:18px;
-  box-shadow:0 5px 0 #005849;cursor:pointer;touch-action:manipulation;
-}
-#welcome .wb-button:active{transform:translateY(3px);box-shadow:0 2px 0 #005849}
-#welcome .wb-button:focus-within{outline:3px solid #2c6bbc;outline-offset:6px}
-#welcome .wb-button:disabled,#welcome .wb-file:has(input:disabled){opacity:.58;cursor:wait}
-#welcome #course-file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:18px}
-#welcome #launch span{font-size:25px;line-height:1}
-#welcome #pick p{color:#526b70;font-size:16px;margin-top:23px}
-#welcome #pick strong{font-weight:700;color:#1a514c}
-#welcome #pack-note{background:#fff4d8;border-radius:14px;padding:10px 15px;color:#784017;font-weight:650;margin-top:20px}
-#welcome .wb-again{font-size:17px;margin-top:15px;min-height:48px}
-#welcome .wb-private{
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  color:#447370;font-size:14px;line-height:1.5;margin-top:22px;padding-top:18px;border-top:1px dashed #c6e1d9;
-}
-#welcome .wb-private svg{flex-shrink:0}
-#welcome .wb-help{
-  margin-top:clamp(28px,6.7vh,76px);align-self:center;text-align:center;
-  color:#44666b;font-size:15px;line-height:1.8;
-}
-#welcome .wb-help strong{color:#17504a;font-weight:750;margin-right:5px}
-@media (max-width:760px),(orientation:portrait) and (max-width:1050px){
-  #welcome .wb-wrap{padding-left:max(19px,env(safe-area-inset-left));padding-right:max(19px,env(safe-area-inset-right))}
-  #welcome .wb-brand{align-self:center;gap:8px;margin-bottom:6px}
-  #welcome .wb-brand svg{width:40px}
-  #welcome .wb-spread{display:flex;flex-direction:column;gap:12px}
-  #welcome .wb-scene{width:min(86vw,47vh,490px)}
-  #welcome .wb-entry{width:min(100%,488px);padding:26px clamp(18px,6vw,42px) 20px}
-  #welcome .wb-help{margin-top:24px;max-width:460px;font-size:14px}
-  #welcome .wb-help strong{display:block;margin:0}
-  #welcome .wb-private{padding-top:14px;margin-top:18px}
-}
-@media(max-width:520px){
-  #welcome .wb-wrap{padding-top:max(15px,env(safe-area-inset-top));padding-bottom:max(15px,env(safe-area-inset-bottom))}
-  #welcome .wb-scene{width:min(82vw,36vh)}
-  #welcome .wb-entry{border-radius:25px;padding:20px 16px 16px}
-  #welcome .wb-button{margin-top:20px;min-height:54px}
-  #welcome #pick p{margin-top:19px;font-size:15px}
-  #welcome .wb-private{font-size:13px;margin-top:14px;padding-top:12px;gap:4px}
-  #welcome .wb-lead{font-size:15px;margin-top:6px}
-}
-@media(orientation:landscape) and (max-height:560px) and (min-width:660px){
-  #welcome .wb-wrap{padding-block:15px}
-  #welcome .wb-brand{align-self:flex-start;margin:0 0 -38px}
-  #welcome .wb-brand svg{width:34px}
-  #welcome .wb-spread{display:grid;grid-template-columns:1fr minmax(300px,1fr)}
-  #welcome .wb-scene{width:100%;max-width:43vw;padding-top:32px}
-  #welcome .wb-entry{padding:17px 16px}
-  #welcome h2{font-size:23px}
-  #welcome .wb-button{margin-top:15px;min-height:48px}
-  #welcome #pick p{margin-top:17px;font-size:14px}
-  #welcome .wb-private{margin-top:12px;padding-top:10px;font-size:13px}
-  #welcome .wb-help{font-size:13px;line-height:1.6;margin-top:15px;max-width:100%}
-  #welcome .wb-help strong{display:inline}
+@media(max-width:700px){
+  .wb-wrap{width:93%}.wb-bar{gap:8px;margin-bottom:13px}.wb-bar h1{font-size:21px;gap:6px}.wb-bar h1>span{display:none}
+  .wb-balance,#welcome #wbSave{padding:0 12px;font-size:16px;gap:4px}.wb-bar h1>svg{width:35px}
+  .wb-hero{border-radius:24px}.wb-text{padding:20px 0 25px 5%}.wb-kicker,.wb-kicker span{font-size:12px;gap:4px}
+  .wb-kicker svg{width:19px}.wb-kicker span{padding:2px 7px}
+  #welcome .wb-text h2{font-size:clamp(23px,6.3vw,37px);margin-top:10px}#wbEnglish{font-size:16px}
+  .wb-score{font-size:13px;gap:7px;margin:10px 0 13px}#wbPips{gap:3px}#wbPips i{width:4vw;height:8px}
+  .wb-scene{right:-2%;width:55%;top:2%}
+  #welcome #wbStart{min-width:0;min-height:45px;font-size:17px;padding:8px 14px;gap:9px}
+  .wb-heading{margin:17px 0 10px;font-size:13px}.wb-heading h2{font-size:19px}
+  #wbCards{grid-template-columns:repeat(6,1fr);gap:11px 9px}
+  #wbCards button{grid-column:span 2;padding:12px 2px 9px;border-radius:17px}
+  #wbCards button:nth-child(4){grid-column:2/span 2}
+  #wbCards button>.icon{width:17px;height:17px;right:6px;top:7px}
+  #wbCards button>i{top:6px;left:5px}#wbCards i svg{width:13px;height:13px}
+  #wbCards button span{font-size:35px}#wbCards b{font-size:16px}
+  #welcome small{font-size:13px}.wb-places{margin-top:19px;gap:8px}
+  #welcome .wb-places button{font-size:15px;border-radius:17px;text-align:center;flex-direction:column;padding:12px 2px}
+  #welcome .wb-places button>i:last-child,.wb-places small{display:none}
+  .wb-dialog{padding:0 14px 19px}.wb-top{padding-top:13px}.wb-dialog .wb-primary,.wb-actions button{padding-inline:8px;gap:5px;font-size:16px}
+  .wb-dialog .wb-listen{font-size:28px}.wb-mini{grid-template-columns:repeat(3,1fr)}
+  .wb-foot{font-size:12px}
 }

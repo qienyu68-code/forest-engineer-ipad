@@ -5,7 +5,7 @@ import {pack,unpack,LIMIT} from './format.mjs'
 import {snapshot,prepare,commit} from './primary.mjs'
 
 const NAME='sprout-bay.fleet.v1',GROUP='0-0-0-0'
-const unavailable='全部世界备份未完成，请先下载总备份并检查存储空间。'
+const unavailable='全部世界备份未完成，请先导出进度并检查存储空间。'
 export const fleetHistory=compact=>new Archive(compact,{
   name:NAME,maximum:LIMIT,limit:compact?{count:2,bytes:384*1024}:{count:6,bytes:160*1024*1024}
 })
@@ -105,7 +105,7 @@ export function fleetStore(Base){
     }
     async restore(raw){
       if(raw.includes('"sprout-fleet/1"'))
-        throw Error('这是一份总备份，请点上方的「一键恢复」核对所有世界。')
+        throw Error('这是一份总备份，请点上方的「导入进度」核对所有世界。')
       return super.restore(raw)
     }
     async overview(){

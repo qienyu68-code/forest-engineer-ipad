@@ -21,8 +21,8 @@ function numbers(i){
   return '<div class="rvStats">'+[['地图改动',i.blocks],['木材',i.wood],['当时星数',i.stars],['字母过关',i.letters],['单词过关',i.completed],['闯关题数',i.quests]]
     .map(([title,n])=>'<div><b>'+esc(n)+'</b><small>'+title+'</small></div>').join('')+'</div>'
 }
-function storage(store,rows){
-  if(store.wholeFolder)return store.allControls(rows,folder(store.folder.status,true))
+function storage(store,rows,legacy){
+  if(store.wholeFolder)return store.allControls(rows,folder(store.folder.status,true),legacy)
   const last=rows.find(r=>r.slot===store.slot)
   const warn=store.isTemporary||!!store.problem
   return '<div class="rvHome"><section class="rvTop'+(warn?' caution':'')+'">'+shield+
@@ -34,7 +34,7 @@ function storage(store,rows){
 }
 function folder(f,whole=false){
   const desc=f.connected?(f.ready?'已连接':'需要重连')+' · '+esc(f.name):'备份到电脑'
-  return '<div>'+glyph('folder')+'<div><b>'+desc+'</b><small>'+esc(whole?f.message.replace('导出联动备份','下载总备份'):f.message)+'</small>'+
+  return '<div>'+glyph('folder')+'<div><b>'+desc+'</b><small>'+esc(whole?f.message.replace('导出联动备份','导出进度'):f.message)+'</small>'+
     (f.last?'<small>文件已核对　'+format(f.last)+'</small>':'')+'</div></div>'+
     (f.supported?(whole?'<p>选择私人文件夹后，进度变化时约每 5 分钟保存一份总备份，包含全部世界。电脑上的旧文件会保留。</p>':'<p>请选择家里的私人文件夹。有变化时约每 5 分钟另存一份，立即备份也会写入。电脑上的旧文件会保留。</p>')+
     '<div class="rvRow">'+(f.connected&&f.ready?btn('write','立即写入'):f.connected?btn('reconnect','重新连接'):'')+
@@ -44,10 +44,13 @@ class Store extends rescueStore(previous.Store){
   async manage(row,button){
     await this.finishBatch()
     const [base,rows]=await Promise.all([super.manage(row,button),this.history(),this.folderInit])
-    return storage(this,rows)+base.slice(base.indexOf('<div class="buttons">'))
+    const controls=base.slice(base.indexOf('<div class="buttons">'))
       .replace('含绘本闯关的备份请用 0.15 恢复。','含绘本闯关的备份请用 0.15 或 0.16 恢复。')
       .replace('0.7 至 0.15','0.7 至 0.16')
-      .replace('<div class="buttons">','<h3>带走这份进度</h3><p>联动备份含学习进度、建造星、当前世界和背包。每个世界请分别导出。清理浏览器或移动 HTML 前，请先把文件存到电脑。</p><div class="buttons">')
+    // The existing single-world buttons and compatibility note precede the world list.
+    const end=controls.indexOf('</p>')+4
+    if(this.wholeFolder)return storage(this,rows,controls.slice(0,end))+controls.slice(end)
+    return storage(this,rows)+'<h3>带走这份进度</h3><p>联动备份含学习进度、建造星、当前世界和背包。</p>'+controls
   }
 }
 function history(store,list){
@@ -172,7 +175,7 @@ async function recover(gateway,extra=[]){
   }
   if(panel.childElementCount){
     gateway.style.cssText+=';display:flex;flex-direction:column;gap:14px;justify-content:center'
-    gateway.textContent='原存档未改写。请先下载历史备份，再到新的浏览器配置中打开 HTML 导入。'
+    gateway.textContent='原存档未改写。请先下载历史备份，再在新浏览器中打开书屋，从「存档」导入。'
     gateway.append(panel)
   }
 }
