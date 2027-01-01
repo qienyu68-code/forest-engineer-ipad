@@ -25,6 +25,10 @@ Cloudflare Pages 项目 `forest-engineer-ipad` 使用此仓库的 Git 集成。�
 
 Pages 按 Git 提交构建。成功发布后刷新固定的生产网址，代码版本通过资源文件名中的摘要区分。无需在仓库或构建环境配置家庭密钥。上线后请确认浏览器收到了 dist/_headers 定义的响应头，关闭自动注入脚本的优化和访问统计。遇到构建失败先看构建日志。回退使用 Pages 上一个成功的兼容版本或合并回退提交，保留原生产域名。
 
+## 发布核对
+
+生产构建把 Cloudflare 提供的 `CF_PAGES_COMMIT_SHA` 写入首页的 `meta[name="app-revision"]`。对照 GitHub `main` 的提交、Pages 生产部署的提交和线上页面的标记，即可确认当前版本。通过 GitHub 推送自动启动的构建在 Pages API 的 `deployment_trigger.type` 中显示为 `github:push`。如果只有手动构建，请检查 Cloudflare Workers and Pages 在 GitHub 获得的仓库范围。
+
 ## 本地检查
 
 使用 Node.js 22 或 24，依次运行以下命令。构建过程只使用本仓库的程序、模板与锁定的 npm 依赖。
