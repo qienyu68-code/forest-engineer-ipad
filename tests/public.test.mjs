@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir,lstat} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
 import {verify,bytes} from '../src/pack.mjs'
 import {splitTiles} from '../src/family/quest/tiles.mjs'
 import {fresh} from '../src/world/src/simulation.js'
@@ -47,6 +48,15 @@ test('release metadata identifies only the source revision',async()=>{
   assert(html.includes(`<meta name="app-revision" content="${id}">`))
   const headers=await read('dist/_headers')
   assert.equal(headers.split('\n').find(line=>line.includes('X-App-Revision:'))?.trim(),`X-App-Revision: ${id}`)
+})
+test('the deployed home page selects exactly the JS and CSS built for this release',async()=>{
+  const html=await read('dist/index.html')
+  const assets=[...html.matchAll(/(?:src|href)="\/(app-[a-f0-9]{16}\.(?:js|css))"/g)].map(m=>m[1])
+  assert.deepEqual(assets.map(file=>file.split('.').pop()).sort(),['css','js'])
+  for(const name of assets){
+    const digest=createHash('sha256').update(await readFile('dist/'+name)).digest('hex')
+    assert.equal(name.split('.')[0],'app-'+digest.slice(0,16))
+  }
 })
 test('Pages limits recording to this origin and blocks framing',async()=>{
   const headers=await read('dist/_headers')
