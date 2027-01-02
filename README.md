@@ -30,6 +30,12 @@ Pages 按 Git 提交构建。成功发布后刷新固定的生产网址，代码
 
 生产构建把 Cloudflare 提供的 `CF_PAGES_COMMIT_SHA` 写入首页的 `meta[name="app-revision"]`。对照 GitHub `main` 的提交、Pages 生产部署的提交和线上页面的标记，即可确认当前版本。通过 GitHub 推送自动启动的构建在 Pages API 的 `deployment_trigger.type` 中显示为 `github:push`。如果只有手动构建，请检查 Cloudflare Workers and Pages 在 GitHub 获得的仓库范围。
 
+### 推送后没有新部署时
+
+1. 在 [GitHub 的已安装应用](https://github.com/settings/installations) 中找到 Cloudflare Workers and Pages，点 Configure。在 Repository access 中确认 `qienyu68-code/forest-engineer-ipad` 已列出。保留其他已授权的仓库，保存后刷新核对。
+2. 在 Pages 的 Git 连接中确认能选到该仓库，生产分支为 `main`，自动部署已开启。公开仓库能被手动构建，不代表 GitHub 已向应用投递推送事件。
+3. 授权生效后再推送一次正常的代码或文档更新。对照 GitHub 提交上的 Cloudflare 检查和 Pages 的生产部署记录。等构建完成后，确认正式网址返回的 `X-App-Revision` 响应头和首页标记都与本次提交相同。
+
 ## 本地检查
 
 使用 Node.js 22 或 24，依次运行以下命令。构建过程只使用本仓库的程序、模板与锁定的 npm 依赖。
