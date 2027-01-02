@@ -45,9 +45,12 @@ test('release metadata identifies only the source revision',async()=>{
   const html=await read('dist/index.html')
   const sha=process.env.CF_PAGES_COMMIT_SHA
   const id=/^[a-f0-9]{40}$/.test(sha) ? sha : 'local'
-  assert(html.includes(`<meta name="app-revision" content="${id}">`))
+  // Fail the production build before publishing an untraceable release.
+  if(process.env.CF_PAGES==='1')assert.notEqual(id,'local','Missing Cloudflare Pages Git revision')
+  assert.deepEqual(html.match(/<meta name="app-revision"[^>]*>/g),[`<meta name="app-revision" content="${id}">`])
   const headers=await read('dist/_headers')
-  assert.equal(headers.split('\n').find(line=>line.includes('X-App-Revision:'))?.trim(),`X-App-Revision: ${id}`)
+  const revisions=headers.split('\n').map(line=>line.trim()).filter(line=>/^x-app-revision:/i.test(line))
+  assert.deepEqual(revisions,[`X-App-Revision: ${id}`])
 })
 test('the deployed home page selects exactly the JS and CSS built for this release',async()=>{
   const html=await read('dist/index.html')
